@@ -106,13 +106,13 @@ class _UpdateDialogState extends State<_UpdateDialog>
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
+                color: theme.errorColor.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.error_outline_rounded,
                 size: 32,
-                color: Colors.red,
+                color: theme.errorColor,
               ),
             ),
             const SizedBox(height: 16),

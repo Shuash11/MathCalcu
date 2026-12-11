@@ -165,7 +165,7 @@ class DerivativeStepTile extends StatelessWidget {
                 style: FinalsTheme.subtitleStyle(context).copyWith(
                   fontWeight: FontWeight.w600,
                   color: step.type == StepType.identifyRule
-                      ? Colors.redAccent
+                      ? FinalsTheme.dangerFor(context)
                       : null,
                 ),
               ),

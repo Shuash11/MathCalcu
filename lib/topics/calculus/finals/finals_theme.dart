@@ -10,10 +10,10 @@ import 'package:calculus_system/theme/theme_provider.dart';
 
 class FinalsTheme {
   // ── Brand colors — white/ice for dark mode ────────────────
+  // B013: static tertiary/danger removed (zero usages; use tertiaryFor /
+  // dangerFor token accessors below, which flip correctly per mode).
   static const Color primary = Color(0xFFE9ECEF);
   static const Color secondary = Color(0xFF0C0C09);
-  static const Color tertiary = Color(0xFF16A34A);
-  static const Color danger = Color(0xFFFF6B6B);
 
   // ── Surface / card — delegates to ThemeProvider ───────────
   static Color surface(BuildContext context) =>

@@ -845,20 +845,22 @@ class _ErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSmall = MediaQuery.of(context).size.width < 360;
+    // B013: AA error token instead of raw Colors.red/shade400.
+    final theme = context.watch<ThemeProvider>();
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(isSmall ? 12 : 14),
       decoration: BoxDecoration(
-        color: Colors.red.withValues(alpha: 0.07),
+        color: theme.errorColor.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(isSmall ? 8 : 10),
-        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+        border: Border.all(color: theme.errorColor.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
           Icon(
             Icons.error_outline_rounded,
-            color: Colors.red.shade400,
+            color: theme.errorColor,
             size: isSmall ? 16 : 18,
           ),
           SizedBox(width: isSmall ? 10 : 14),
@@ -868,7 +870,7 @@ class _ErrorCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: isSmall ? 12 : 13,
                 height: 1.6,
-                color: Colors.red.shade400,
+                color: theme.errorColor,
               ),
             ),
           ),

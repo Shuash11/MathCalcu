@@ -8,9 +8,8 @@ class ModmatTheme {
   static const Color card = Color(0xFFFFFFFF);
   static const Color textPrimary = Color(0xFF101018);
   static const Color textSecondary = Color(0xFF5A5A66);
-  static const Color error = Color(0xFFEF4444);
-  static const Color success = Color(0xFF22C55E);
-  static const Color warning = Color(0xFFF59E0B);
+  // B013: static error/success/warning removed (zero usages — use
+  // ThemeProvider.errorColor / tertiaryColor mode-aware tokens instead).
 
   static const Color tealLight = Color(0xFFEBEBEF);
   static const Color tealDark = Color(0xFF101018);

@@ -102,7 +102,7 @@ class ModuleRegistry {
     //   subtitle: 'Type A ? Type B ? Type C',
     //   route: '/your_route',
     //   icon: Icons.calculate_rounded,
-    //   accent: Color(0xFFFF6B6B),
+    //   accent: Color(0xFF101018), // consumed via theme token at render
     // ),
     // ─────────────────────────────────────────────────────
   ];
