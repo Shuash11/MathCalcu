@@ -31,7 +31,9 @@ class LCDInputField extends StatelessWidget {
     final isCompact = screenWidth < 380;
     final isTablet = screenWidth > 600;
     // Theme error color doubles as the LCD accent (WCAG-AA on both surfaces)
-    final accentColor = FinalsTheme.dangerFor(context);
+    // B011 revised: LCD identity accent is the shared token (primaryFor),
+    // like substitution/factoring — dangerFor is reserved for error states.
+    final accentColor = FinalsTheme.primaryFor(context);
 
     final expressionFontSize = isCompact ? 16.0 : (isTablet ? 20.0 : 18.0);
     final limitTextSize = isCompact ? 16.0 : (isTablet ? 24.0 : 18.0);

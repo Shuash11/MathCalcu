@@ -23,7 +23,9 @@ class LCDAnswerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isCompact = screenWidth < 380;
-    final accentColor = FinalsTheme.dangerFor(context);
+    // B011 revised: LCD identity accent is the shared token (primaryFor),
+    // like substitution/factoring — dangerFor is reserved for error states.
+    final accentColor = FinalsTheme.primaryFor(context);
 
     return GestureDetector(
       onTap: onTap,
