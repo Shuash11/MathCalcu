@@ -134,7 +134,11 @@ class _FormulaChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: FinalsTheme.cardSecondary(context),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        border: Border.all(
+          color: context.watch<ThemeProvider>().textPrimary.withValues(
+            alpha: 0.10,
+          ),
+        ),
       ),
       child: Math.tex(
         latex,
