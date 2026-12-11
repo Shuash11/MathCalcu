@@ -6,6 +6,7 @@ import 'package:calculus_system/theme/app_design.dart';
 import 'pointslopesteps.dart';
 
 import 'package:calculus_system/shared/widgets/responsive_text.dart';
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'pointslopesubwidget.dart';
@@ -210,33 +211,7 @@ class _PointSlopeScreenState extends State<PointSlopeScreen>
                                     ),
                                   ),
                           ),
-                          GestureDetector(
-                            onTap: _computeResult,
-                            child: Container(
-                              height: 52,
-                              decoration: BoxDecoration(
-                                color: context
-                                    .watch<ThemeProvider>()
-                                    .accentColor,
-                                borderRadius: BorderRadius.circular(14),
-                                boxShadow: [AccentGlow.halo(context)],
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Solve',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color:
-                                        context.watch<ThemeProvider>().isLight
-                                        ? Colors.white
-                                        : const Color(0xFF1E1E2E),
-                                    letterSpacing: 0.3,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
+                          SolveButton(onPressed: _computeResult),
                           SizedBox(height: 20 * s),
                           const PSDivider(),
                           SizedBox(height: 20 * s),

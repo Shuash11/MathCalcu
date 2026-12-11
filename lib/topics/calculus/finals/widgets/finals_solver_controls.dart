@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:calculus_system/shared/widgets/accent_glow.dart';
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 
+/// Finals primary CTA. Delegates to the shared [SolveButton] so midterm and
+/// finals use one identical solve hierarchy (label "Solve", height 52).
 class FinalsSolverButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool isLoading;
@@ -15,52 +18,7 @@ class FinalsSolverButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.watch<ThemeProvider>();
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [AccentGlow.halo(context)],
-      ),
-      child: ElevatedButton(
-        onPressed: isLoading ? null : onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: theme.accentColor,
-          disabledBackgroundColor: theme.accentColor,
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          elevation: 0,
-          shadowColor: Colors.transparent,
-        ),
-        child: isLoading
-            ? SizedBox(
-                height: 22,
-                width: 22,
-                child: CircularProgressIndicator(
-                  color: theme.surface,
-                  strokeWidth: 2,
-                ),
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.calculate_rounded, size: 18, color: theme.surface),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Solver',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: theme.surface,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ],
-              ),
-      ),
-    );
+    return SolveButton(onPressed: onPressed, isLoading: isLoading);
   }
 }
 

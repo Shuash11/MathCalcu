@@ -6,6 +6,7 @@ import 'two_point_slope_steps.dart';
 
 import 'package:calculus_system/shared/widgets/accent_glow.dart';
 import 'package:calculus_system/shared/widgets/responsive_text.dart';
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:calculus_system/shared/widgets/solution_steps_modal.dart';
@@ -391,8 +392,8 @@ class _TwoPointSlopeScreenState extends State<TwoPointSlopeScreen>
 
                 // Solve button
                 Expanded(
-                  child: _SolveButton(
-                    onTap: () {
+                  child: SolveButton(
+                    onPressed: () {
                       setState(() {
                         _showGraph = false;
                       });
@@ -712,73 +713,6 @@ class _CoordField extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SolveButton extends StatefulWidget {
-  final VoidCallback onTap;
-  const _SolveButton({required this.onTap});
-
-  @override
-  State<_SolveButton> createState() => _SolveButtonState();
-}
-
-class _SolveButtonState extends State<_SolveButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTapDown: (_) => setState(() => _pressed = true),
-    onTapUp: (_) {
-      setState(() => _pressed = false);
-      widget.onTap();
-    },
-    onTapCancel: () => setState(() => _pressed = false),
-    child: AnimatedScale(
-      scale: _pressed ? 0.97 : 1.0,
-      duration: const Duration(milliseconds: 100),
-      child: Container(
-        height: 52,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [AccentGlow.halo(context)],
-        ),
-        child: ElevatedButton(
-          onPressed: widget.onTap,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: context.watch<ThemeProvider>().accentColor,
-            padding: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            elevation: 0,
-            shadowColor: Colors.transparent,
-          ),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.calculate_rounded,
-                  color: context.watch<ThemeProvider>().surface,
-                  size: 18,
-                ),
-                const SizedBox(width: 8),
-                ResponsiveText(
-                  'Solve',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: context.watch<ThemeProvider>().surface,
-                    letterSpacing: 0.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 class _EquationTile extends StatelessWidget {

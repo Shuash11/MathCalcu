@@ -222,7 +222,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField), 'x^2 + 3*x');
       // _solve shows the answer card after its 400ms UI-feel delay.
-      await tester.tap(find.text('Solver'));
+      await tester.tap(find.text('Solve'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump();
@@ -261,7 +261,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, '1/x');
       await tester.enterText(find.byType(TextField).last, '0');
       // _solve shows the answer card after its 400ms UI-feel delay.
-      await tester.tap(find.text('Solver'));
+      await tester.tap(find.text('Solve'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump();
@@ -281,7 +281,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       // Defaults y = x^3 - 2x + 1 at x = 2 solve instantly (no delay).
-      await tester.tap(find.text('Solver'));
+      await tester.tap(find.text('Solve'));
       await tester.pumpAndSettle();
 
       expect(find.text('Slope (m)'), findsOneWidget);

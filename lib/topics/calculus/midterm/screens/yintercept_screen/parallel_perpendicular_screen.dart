@@ -8,6 +8,7 @@ import 'package:calculus_system/shared/widgets/solution_step_card.dart';
 import 'package:calculus_system/theme/app_design.dart';
 import 'package:calculus_system/shared/widgets/solution_steps_modal.dart';
 import 'package:calculus_system/shared/widgets/accent_glow.dart';
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 import 'package:calculus_system/shared/widgets/responsive_text.dart';
 import 'package:calculus_system/topics/calculus/midterm/screens/yintercept_screen/parallel_perpendicular/pp_result_card.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
@@ -360,12 +361,7 @@ class _ParallelPerpendicularScreenState
                   ),
                 ),
 
-              Expanded(
-                child: _SolveButton(
-                  onTap: _compute,
-                  accent: context.watch<ThemeProvider>().accentColor,
-                ),
-              ),
+              Expanded(child: SolveButton(onPressed: _compute)),
             ],
           ),
         ],
@@ -507,67 +503,6 @@ class _CoordField extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SolveButton extends StatefulWidget {
-  final VoidCallback onTap;
-  final Color accent;
-  const _SolveButton({required this.onTap, required this.accent});
-
-  @override
-  State<_SolveButton> createState() => _SolveButtonState();
-}
-
-class _SolveButtonState extends State<_SolveButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTapDown: (_) => setState(() => _pressed = true),
-    onTapUp: (_) {
-      setState(() => _pressed = false);
-      widget.onTap();
-    },
-    onTapCancel: () => setState(() => _pressed = false),
-    child: AnimatedScale(
-      scale: _pressed ? 0.97 : 1.0,
-      duration: const Duration(milliseconds: 100),
-      child: Container(
-        height: 52,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [widget.accent, widget.accent],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [AccentGlow.halo(context)],
-        ),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.calculate_rounded,
-                color: FinalsTheme.onPrimaryFor(context),
-                size: 18,
-              ),
-              const SizedBox(width: 8),
-              ResponsiveText(
-                'Solve',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: FinalsTheme.onPrimaryFor(context),
-                  letterSpacing: 0.3,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 // -------------------------------------------------------------

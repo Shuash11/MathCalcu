@@ -15,14 +15,15 @@ Widget buildTestApp(Widget child, {ThemeProvider? theme}) {
 
 void main() {
   group('FinalsSolverButton', () {
-    testWidgets('renders "Solver" text and icon when not loading', (
+    testWidgets('renders "Solve" text and icon when not loading', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         buildTestApp(FinalsSolverButton(onPressed: () {})),
       );
 
-      expect(find.text('Solver'), findsOneWidget);
+      // B003: finals CTA now uses the shared SolveButton label "Solve".
+      expect(find.text('Solve'), findsOneWidget);
       expect(find.byIcon(Icons.calculate_rounded), findsOneWidget);
     });
 
@@ -34,7 +35,7 @@ void main() {
       );
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.text('Solver'), findsNothing);
+      expect(find.text('Solve'), findsNothing);
     });
 
     testWidgets('calls onPressed when tapped', (WidgetTester tester) async {

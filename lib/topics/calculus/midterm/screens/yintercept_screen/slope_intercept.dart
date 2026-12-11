@@ -4,6 +4,7 @@ import 'package:calculus_system/topics/calculus/midterm/solvers/yintercept_solve
 
 import 'slope_intercept_scr.dart';
 
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
@@ -189,28 +190,8 @@ class YInterceptTab extends StatelessWidget {
                             ),
                     ),
                     const SizedBox(height: 16),
-                    // Solve button
-                    GestureDetector(
-                      onTap: onSolve,
-                      child: Container(
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: context.watch<ThemeProvider>().accentColor,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Solve',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: context.watch<ThemeProvider>().surface,
-                              letterSpacing: 0.3,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    // Solve button (shared uniform CTA)
+                    SolveButton(onPressed: onSolve),
                     const SizedBox(height: 12),
                     _buildDivider(context),
                     const SizedBox(height: 20),
