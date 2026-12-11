@@ -34,8 +34,8 @@ class DerivativeStepTile extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    FinalsTheme.primary.withValues(alpha: 0.5),
-                    FinalsTheme.primary.withValues(alpha: 0.05),
+                    FinalsTheme.primaryFor(context).withValues(alpha: 0.5),
+                    FinalsTheme.primaryFor(context).withValues(alpha: 0.05),
                   ],
                 ),
               ),

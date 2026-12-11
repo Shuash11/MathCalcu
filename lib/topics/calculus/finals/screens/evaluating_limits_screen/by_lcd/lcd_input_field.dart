@@ -224,7 +224,7 @@ class LCDInputField extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? FinalsTheme.danger.withValues(alpha: 0.1)
+                          ? FinalsTheme.dangerFor(context).withValues(alpha: 0.1)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                     ),

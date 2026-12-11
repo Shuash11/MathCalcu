@@ -274,7 +274,7 @@ class _LCDLimitScreenState extends State<LCDLimitScreen>
                 borderRadius: BorderRadius.circular(16),
               ),
               side: BorderSide(
-                color: FinalsTheme.danger.withValues(alpha: 0.1),
+                color: FinalsTheme.dangerFor(context).withValues(alpha: 0.1),
               ),
             ),
           ),
@@ -299,10 +299,10 @@ class _LCDLimitScreenState extends State<LCDLimitScreen>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: FinalsTheme.danger.withValues(alpha: 0.1),
+              color: FinalsTheme.dangerFor(context).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: FinalsTheme.danger.withValues(alpha: 0.2),
+                color: FinalsTheme.dangerFor(context).withValues(alpha: 0.2),
               ),
             ),
             child: Row(

@@ -146,8 +146,8 @@ class LimitsSolutionStep extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  FinalsTheme.primary.withValues(alpha: 0.5),
-                  FinalsTheme.primary.withValues(alpha: 0.1),
+                  FinalsTheme.primaryFor(context).withValues(alpha: 0.5),
+                  FinalsTheme.primaryFor(context).withValues(alpha: 0.1),
                 ],
               ),
             ),
@@ -184,7 +184,7 @@ class LimitsSolutionStep extends StatelessWidget {
               color: FinalsTheme.cardSecondary(context),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: FinalsTheme.primary.withValues(alpha: 0.15),
+                color: FinalsTheme.primaryFor(context).withValues(alpha: 0.15),
               ),
             ),
             child: LimitsMathDisplay(latex: latexExpression!, fontSize: 18),
@@ -199,7 +199,7 @@ class LimitsSolutionStep extends StatelessWidget {
               color: FinalsTheme.cardSecondary(context).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: FinalsTheme.primary.withValues(alpha: 0.08),
+                color: FinalsTheme.primaryFor(context).withValues(alpha: 0.08),
               ),
             ),
             child: Text(

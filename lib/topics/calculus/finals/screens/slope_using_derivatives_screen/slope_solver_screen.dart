@@ -154,10 +154,10 @@ class _SlopeSolverScreenState extends State<SlopeSolverScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: FinalsTheme.danger.withValues(alpha: 0.1),
+                        color: FinalsTheme.dangerFor(context).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: FinalsTheme.danger.withValues(alpha: 0.3),
+                          color: FinalsTheme.dangerFor(context).withValues(alpha: 0.3),
                         ),
                       ),
                       child: Text(

@@ -100,16 +100,16 @@ class FinalsTheme {
   );
 
   // ── Gradients ─────────────────────────────────────────────
-  static const LinearGradient headerGradient = LinearGradient(
-    colors: [Color(0xFFE9ECEF), Color(0xFFDEE2E6)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static LinearGradient cardGlow({bool hovered = false}) => LinearGradient(
+  // Mode-aware card glow from tokens (B006): the previous static version
+  // mixed near-white `primary` into both modes, invisible on light cards.
+  // The unused static headerGradient was removed in the same sweep.
+  static LinearGradient cardGlowFor(
+    BuildContext context, {
+    bool hovered = false,
+  }) => LinearGradient(
     colors: [
-      primary.withValues(alpha: hovered ? 0.18 : 0.10),
-      secondary.withValues(alpha: hovered ? 0.08 : 0.04),
+      primaryFor(context).withValues(alpha: hovered ? 0.18 : 0.10),
+      secondaryFor(context).withValues(alpha: hovered ? 0.08 : 0.04),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

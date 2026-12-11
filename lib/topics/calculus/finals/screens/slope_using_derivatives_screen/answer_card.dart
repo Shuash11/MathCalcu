@@ -56,14 +56,14 @@ class _AnswerCardState extends State<AnswerCard> {
               color: FinalsTheme.card(context),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: FinalsTheme.danger.withValues(
+                color: FinalsTheme.dangerFor(context).withValues(
                   alpha: _hovered ? 0.6 : 0.25,
                 ),
                 width: _hovered ? 2 : 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: FinalsTheme.danger.withValues(
+                  color: FinalsTheme.dangerFor(context).withValues(
                     alpha: _hovered ? 0.3 : 0.1,
                   ),
                   blurRadius: _hovered ? 28 : 16,
@@ -92,7 +92,7 @@ class _AnswerCardState extends State<AnswerCard> {
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            FinalsTheme.secondary.withValues(
+                            FinalsTheme.secondaryFor(context).withValues(
                               alpha: _hovered ? 0.25 : 0.12,
                             ),
                             Colors.transparent,
@@ -120,7 +120,7 @@ class _AnswerCardState extends State<AnswerCard> {
                                 children: [
                                   Icon(
                                     Icons.check_circle_outline,
-                                    color: FinalsTheme.danger.withValues(
+                                    color: FinalsTheme.dangerFor(context).withValues(
                                       alpha: _hovered ? 1.0 : 0.8,
                                     ),
                                     size: 20,
@@ -146,11 +146,11 @@ class _AnswerCardState extends State<AnswerCard> {
                               height: 34,
                               decoration: BoxDecoration(
                                 color: _hovered
-                                    ? FinalsTheme.danger.withValues(alpha: 0.15)
+                                    ? FinalsTheme.dangerFor(context).withValues(alpha: 0.15)
                                     : Colors.transparent,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: FinalsTheme.danger.withValues(
+                                  color: FinalsTheme.dangerFor(context).withValues(
                                     alpha: _hovered ? 0.5 : 0.25,
                                   ),
                                   width: 1.5,
@@ -159,7 +159,7 @@ class _AnswerCardState extends State<AnswerCard> {
                               child: Icon(
                                 Icons.arrow_forward_ios_rounded,
                                 size: 14,
-                                color: FinalsTheme.danger.withValues(
+                                color: FinalsTheme.dangerFor(context).withValues(
                                   alpha: _hovered ? 1.0 : 0.5,
                                 ),
                               ),

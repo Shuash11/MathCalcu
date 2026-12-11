@@ -31,7 +31,7 @@ class DerivativeInputField extends StatelessWidget {
             color: FinalsTheme.card(context),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: FinalsTheme.primary.withValues(alpha: 0.2),
+              color: FinalsTheme.primaryFor(context).withValues(alpha: 0.2),
               width: 1.5,
             ),
             boxShadow: [

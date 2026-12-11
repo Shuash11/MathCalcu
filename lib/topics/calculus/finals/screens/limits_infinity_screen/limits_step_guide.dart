@@ -103,7 +103,7 @@ class LimitsStepGuide extends StatelessWidget {
                         color: FinalsTheme.cardSecondary(context),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: FinalsTheme.primary.withValues(alpha: 0.1),
+                          color: FinalsTheme.primaryFor(context).withValues(alpha: 0.1),
                         ),
                       ),
                       child: _buildMathDisplay(context, mathExpression!),

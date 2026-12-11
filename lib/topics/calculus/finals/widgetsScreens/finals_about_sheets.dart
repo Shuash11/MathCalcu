@@ -138,7 +138,7 @@ class _FinalsAboutSheet extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: FinalsTheme.primary.withValues(alpha: 0.2),
+                    color: FinalsTheme.primaryFor(context).withValues(alpha: 0.2),
                     blurRadius: 40 * s,
                     offset: Offset(0, -10 * s),
                   ),
@@ -175,7 +175,7 @@ class _FinalsAboutSheet extends StatelessWidget {
                             borderRadius: BorderRadius.circular(18 * s),
                             boxShadow: [
                               BoxShadow(
-                                color: FinalsTheme.primary.withValues(
+                                color: FinalsTheme.primaryFor(context).withValues(
                                   alpha: 0.4,
                                 ),
                                 blurRadius: 20 * s,
@@ -235,15 +235,15 @@ class _FinalsAboutSheet extends StatelessWidget {
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                FinalsTheme.primary.withValues(alpha: 0.08),
-                                FinalsTheme.secondary.withValues(alpha: 0.04),
+                                FinalsTheme.primaryFor(context).withValues(alpha: 0.08),
+                                FinalsTheme.secondaryFor(context).withValues(alpha: 0.04),
                               ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
                             borderRadius: BorderRadius.circular(20 * s),
                             border: Border.all(
-                              color: FinalsTheme.primary.withValues(alpha: 0.2),
+                              color: FinalsTheme.primaryFor(context).withValues(alpha: 0.2),
                             ),
                           ),
                           child: Column(
@@ -292,7 +292,7 @@ class _FinalsAboutSheet extends StatelessWidget {
                                   gradient: LinearGradient(
                                     colors: [
                                       Colors.transparent,
-                                      FinalsTheme.primary.withValues(
+                                      FinalsTheme.primaryFor(context).withValues(
                                         alpha: 0.3,
                                       ),
                                     ],
@@ -328,7 +328,7 @@ class _FinalsAboutSheet extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
                                     colors: [
-                                      FinalsTheme.primary.withValues(
+                                      FinalsTheme.primaryFor(context).withValues(
                                         alpha: 0.3,
                                       ),
                                       Colors.transparent,

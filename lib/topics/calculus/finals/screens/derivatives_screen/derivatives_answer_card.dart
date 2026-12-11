@@ -36,24 +36,24 @@ class DerivativeAnswerCard extends StatelessWidget {
             gradient: hasError
                 ? LinearGradient(
                     colors: [
-                      FinalsTheme.danger.withValues(alpha: 0.1),
-                      FinalsTheme.danger.withValues(alpha: 0.05),
+                      FinalsTheme.dangerFor(context).withValues(alpha: 0.1),
+                      FinalsTheme.dangerFor(context).withValues(alpha: 0.05),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   )
-                : FinalsTheme.cardGlow(hovered: true),
+                : FinalsTheme.cardGlowFor(context, hovered: true),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: hasError
-                  ? FinalsTheme.danger.withValues(alpha: 0.3)
-                  : FinalsTheme.primary.withValues(alpha: 0.3),
+                  ? FinalsTheme.dangerFor(context).withValues(alpha: 0.3)
+                  : FinalsTheme.primaryFor(context).withValues(alpha: 0.3),
             ),
             boxShadow: [
               BoxShadow(
                 color: hasError
-                    ? FinalsTheme.danger.withValues(alpha: 0.1)
-                    : FinalsTheme.primary.withValues(alpha: 0.15),
+                    ? FinalsTheme.dangerFor(context).withValues(alpha: 0.1)
+                    : FinalsTheme.primaryFor(context).withValues(alpha: 0.15),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),

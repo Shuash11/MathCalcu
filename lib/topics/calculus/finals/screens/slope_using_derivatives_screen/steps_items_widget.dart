@@ -300,20 +300,20 @@ class StepItemWidget extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            FinalsTheme.primary.withValues(alpha: 0.12),
-            FinalsTheme.danger.withValues(alpha: 0.12),
+            FinalsTheme.primaryFor(context).withValues(alpha: 0.12),
+            FinalsTheme.dangerFor(context).withValues(alpha: 0.12),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: FinalsTheme.primary.withValues(alpha: 0.5),
+          color: FinalsTheme.primaryFor(context).withValues(alpha: 0.5),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: FinalsTheme.primary.withValues(alpha: 0.15),
+            color: FinalsTheme.primaryFor(context).withValues(alpha: 0.15),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),

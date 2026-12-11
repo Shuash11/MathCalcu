@@ -37,10 +37,10 @@ class StepsScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: FinalsTheme.danger.withValues(alpha: 0.15),
+                          color: FinalsTheme.dangerFor(context).withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: FinalsTheme.danger.withValues(alpha: 0.3),
+                            color: FinalsTheme.dangerFor(context).withValues(alpha: 0.3),
                           ),
                         ),
                         child: Icon(
