@@ -17,8 +17,8 @@ class StepTile extends StatelessWidget {
 
   Color _resolveColor(SolverColors? c) {
     return switch (c) {
-      SolverColors.teal => const Color(0xFF334155),
-      SolverColors.cyan => const Color(0xFF334155),
+      SolverColors.teal => const Color(0xFF101018),
+      SolverColors.cyan => const Color(0xFF101018),
       null => const Color(0xFF94A3B8).withValues(alpha: 0.4),
     };
   }
@@ -81,7 +81,7 @@ class StepTile extends StatelessWidget {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF334155),
+                        color: const Color(0xFF101018),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: accentColor.withValues(alpha: 0.15),

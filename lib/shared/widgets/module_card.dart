@@ -26,13 +26,10 @@ class _ModuleCardState extends State<ModuleCard> {
   bool _hovered = false;
   bool _pressed = false;
 
-  Color get _accent {
-    final theme = context.watch<ThemeProvider>();
-    final supplied = widget.accentColor;
-    return supplied == const Color(0xFF334155)
-        ? theme.accentColor
-        : supplied ?? theme.accentColor;
-  }
+  // Uniform ink (dashboard style): every module icon is the theme
+  // primary colour — the supplied accentColor is accepted for API
+  // compatibility but no longer colours the icon.
+  Color get _accent => context.watch<ThemeProvider>().textPrimary;
 
   @override
   Widget build(BuildContext context) {
@@ -68,13 +65,15 @@ class _ModuleCardState extends State<ModuleCard> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: _hovered
-                      ? _accent.withValues(alpha: 0.4)
+                      ? _accent.withValues(alpha: 0.22)
                       : theme.textSecondary.withValues(alpha: 0.12),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: _accent.withValues(alpha: _hovered ? 0.12 : 0.06),
+                    color: Colors.black.withValues(
+                      alpha: _hovered ? 0.18 : 0.10,
+                    ),
                     blurRadius: _hovered ? 20 : 12,
                     offset: const Offset(0, 6),
                   ),
@@ -87,21 +86,14 @@ class _ModuleCardState extends State<ModuleCard> {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: _accent.withValues(alpha: _hovered ? 0.15 : 0.1),
-                      borderRadius: BorderRadius.circular(12),
+                      color: theme.cardSecondary,
+                      shape: BoxShape.circle,
                       border: Border.all(
-                        color: _accent.withValues(alpha: _hovered ? 0.3 : 0.15),
+                        color: _accent.withValues(
+                          alpha: _hovered ? 0.18 : 0.08,
+                        ),
                         width: 1,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _accent.withValues(
-                            alpha: theme.isDark ? 0.15 : 0.10,
-                          ),
-                          blurRadius: theme.isDark ? 12 : 10,
-                          offset: const Offset(0, 0),
-                        ),
-                      ],
                     ),
                     child: Icon(widget.icon, color: _accent, size: 22),
                   ),

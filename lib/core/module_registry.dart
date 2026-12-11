@@ -15,7 +15,7 @@ class ModuleRegistry {
       subtitle: 'Strict ? Non-strict ? Absolute value',
       route: '/inequalities',
       icon: Icons.trending_up_rounded,
-      accent: Color(0xFF334155),
+      accent: Color(0xFF101018),
     ),
     // ─────────────────────────────────────────────────────
 
@@ -23,27 +23,27 @@ class ModuleRegistry {
 
     // ── SLOPE MODULE ─────────────────────────────────────
     const ModuleEntry(
-      label: 'slope',
+      label: 'Slope',
       subtitle: 'Find slope between two points',
       route: '/slope',
       icon: Icons.show_chart,
-      accent: Color(0xFF334155),
+      accent: Color(0xFF101018),
     ),
     const ModuleEntry(
-      label: 'midpoint',
+      label: 'Midpoint',
       subtitle: 'Find center point between coordinates',
       route: '/midpoint',
       icon: Icons.center_focus_strong_rounded,
-      accent: Color(0xFF334155), // Ice white/silver
+      accent: Color(0xFF101018), // Ice white/silver
     ),
 
     // ── DISTANCE MODULE ──────────────────────────────────
     const ModuleEntry(
-      label: 'distance',
+      label: 'Distance',
       subtitle: 'Calculate distance between points',
       route: '/distance',
       icon: Icons.straighten_rounded,
-      accent: Color(0xFF334155),
+      accent: Color(0xFF101018),
     ),
 
     // ── MIDPOINT MODULE ──────────────────────────────────
@@ -53,11 +53,11 @@ class ModuleRegistry {
     // ── POINT-SLOPE MODULE ───────────────────────────────
     // Deep violet/purple theme - mathematical sophistication
     const ModuleEntry(
-      label: 'point-slope',
-      subtitle: 'y − y₁ = m(x − x₁)  Line equations',
+      label: 'Point-Slope Form',
+      subtitle: 'y - y1 = m(x - x1) line equations',
       route: '/point-slope',
       icon: Icons.trending_flat_rounded, // Suggests line/slope
-      accent: Color(0xFF334155), // Charcoal
+      accent: Color(0xFF101018), // Charcoal
     ),
     // ─────────────────────────────────────────────────────
     const ModuleEntry(
@@ -65,33 +65,33 @@ class ModuleRegistry {
       subtitle: 'Find slope from two coordinate points',
       route: '/two-point-slope',
       icon: Icons.show_chart_rounded,
-      accent: Color(0xFF334155), // Amber
+      accent: Color(0xFF101018), // Amber
     ),
     // ── Y-INTERCEPT MODULE ────────────────────────────────
     // Emerald green + gold - represents crossing point/growth
     const ModuleEntry(
-      label: 'slope-intercept-form',
-      subtitle: 'Find where \nline crosses\nY-axis',
+      label: 'Slope-Intercept Form',
+      subtitle: 'Find where the line crosses the Y-axis',
       route: '/slope-intercept-form',
       icon: Icons.vertical_align_bottom_rounded, // Suggests bottom/crossing
-      accent: Color(0xFF334155), // Green
+      accent: Color(0xFF101018), // Green
     ),
     const ModuleEntry(
-      label: 'parallel-perpendicular',
-      subtitle: 'Compare two lines and\ncheck their relationship',
+      label: 'Parallel & Perpendicular',
+      subtitle: 'Compare two lines and their relationship',
       route: '/parallel-perpendicular',
       icon: Icons.compare_arrows_rounded,
-      accent: Color(0xFF334155),
+      accent: Color(0xFF101018),
     ),
     // ─────────────────────────────────────────────────────
     // ── CIRCLE MODULE ─────────────────────────────────────
     // Indigo + cyan theme - 3 solution types inside
     const ModuleEntry(
-      label: 'circle',
-      subtitle: 'Standard ? General ? Center-Radius',
+      label: 'Circle',
+      subtitle: 'Standard - General - Center-Radius',
       route: '/circle',
       icon: Icons.radio_button_unchecked_rounded, // Circle icon
-      accent: Color(0xFF334155), // Indigo
+      accent: Color(0xFF101018), // Indigo
     ),
     // ─────────────────────────────────────────────────────
 

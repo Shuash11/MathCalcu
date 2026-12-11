@@ -409,14 +409,14 @@ class _Header extends StatelessWidget {
         Icon(
           Icons.school_rounded,
           size: isSmall ? 12 : 13,
-          color: const Color(0xFF334155).withValues(alpha: 0.6),
+          color: const Color(0xFF101018).withValues(alpha: 0.6),
         ),
         Text(
           'Solution',
           style: TextStyle(
             fontSize: isSmall ? 11 : 12,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF334155).withValues(alpha: 0.6),
+            color: const Color(0xFF101018).withValues(alpha: 0.6),
             letterSpacing: 0.2,
           ),
         ),
@@ -444,7 +444,7 @@ class _Chip extends StatelessWidget {
         vertical: isSmall ? 1.5 : 2,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF334155).withValues(alpha: 0.1),
+        color: const Color(0xFF101018).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -452,7 +452,7 @@ class _Chip extends StatelessWidget {
         style: TextStyle(
           fontSize: isSmall ? 9 : 10,
           fontWeight: FontWeight.w700,
-          color: const Color(0xFF334155).withValues(alpha: 0.7),
+          color: const Color(0xFF101018).withValues(alpha: 0.7),
         ),
       ),
     );
@@ -573,10 +573,10 @@ class _TimelineDot extends StatelessWidget {
           width: size,
           height: size,
           decoration: BoxDecoration(
-            color: const Color(0xFF334155).withValues(alpha: 0.1),
+            color: const Color(0xFF101018).withValues(alpha: 0.1),
             shape: BoxShape.circle,
             border: Border.all(
-              color: const Color(0xFF334155).withValues(alpha: 0.4),
+              color: const Color(0xFF101018).withValues(alpha: 0.4),
               width: isSmall ? 1.2 : 1.5,
             ),
           ),
@@ -586,7 +586,7 @@ class _TimelineDot extends StatelessWidget {
             style: TextStyle(
               fontSize: isSmall ? 10 : 12,
               fontWeight: FontWeight.w900,
-              color: const Color(0xFF334155),
+              color: const Color(0xFF101018),
             ),
           ),
         ),
@@ -600,8 +600,8 @@ class _TimelineDot extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF334155).withValues(alpha: 0.3),
-                  const Color(0xFF334155).withValues(alpha: 0.04),
+                  const Color(0xFF101018).withValues(alpha: 0.3),
+                  const Color(0xFF101018).withValues(alpha: 0.04),
                 ],
               ),
             ),
@@ -632,7 +632,7 @@ class _GuideLabel extends StatelessWidget {
             style: TextStyle(
               fontSize: isSmall ? 9 : 10,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF334155).withValues(alpha: 0.5),
+              color: const Color(0xFF101018).withValues(alpha: 0.5),
               letterSpacing: 0.6,
             ),
           ),
@@ -679,10 +679,10 @@ class _SingleMathBox extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: padding, vertical: padding),
       decoration: BoxDecoration(
-        color: const Color(0xFF334155).withValues(alpha: 0.06),
+        color: const Color(0xFF101018).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(isSmall ? 8 : 10),
         border: Border.all(
-          color: const Color(0xFF334155).withValues(alpha: 0.2),
+          color: const Color(0xFF101018).withValues(alpha: 0.2),
         ),
       ),
       child: SingleChildScrollView(
@@ -786,10 +786,10 @@ class _CasePanel extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF334155).withValues(alpha: 0.06),
+        color: const Color(0xFF101018).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(isSmall ? 8 : 10),
         border: Border.all(
-          color: const Color(0xFF334155).withValues(alpha: 0.2),
+          color: const Color(0xFF101018).withValues(alpha: 0.2),
         ),
       ),
       child: Column(
@@ -798,14 +798,14 @@ class _CasePanel extends StatelessWidget {
           Container(
             padding: headerPadding,
             decoration: BoxDecoration(
-              color: const Color(0xFF334155).withValues(alpha: 0.1),
+              color: const Color(0xFF101018).withValues(alpha: 0.1),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(isSmall ? 8 : 10),
                 topRight: Radius.circular(isSmall ? 8 : 10),
               ),
               border: Border(
                 bottom: BorderSide(
-                  color: const Color(0xFF334155).withValues(alpha: 0.2),
+                  color: const Color(0xFF101018).withValues(alpha: 0.2),
                 ),
               ),
             ),
@@ -815,7 +815,7 @@ class _CasePanel extends StatelessWidget {
               style: TextStyle(
                 fontSize: labelSize,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF334155),
+                color: const Color(0xFF101018),
                 letterSpacing: 0.3,
               ),
             ),

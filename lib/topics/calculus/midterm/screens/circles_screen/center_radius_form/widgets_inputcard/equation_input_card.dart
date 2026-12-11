@@ -194,7 +194,7 @@ class _EquationInputCardState extends State<EquationInputCard> {
                 fontWeight: FontWeight.normal,
               ),
               filled: true,
-              fillColor: const Color(0xFF334155),
+              fillColor: const Color(0xFF101018),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
@@ -219,7 +219,7 @@ class _EquationInputCardState extends State<EquationInputCard> {
               padding: const EdgeInsets.symmetric(vertical: 14),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [widget.color, const Color(0xFF334155)],
+                  colors: [widget.color, const Color(0xFF101018)],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [

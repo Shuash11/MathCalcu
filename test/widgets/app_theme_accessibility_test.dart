@@ -97,7 +97,7 @@ void main() {
 
       expect(
         (tester.widget<Icon>(find.byIcon(Icons.functions_rounded))).color,
-        theme.accentColor,
+        theme.textPrimary,
       );
       expect(find.bySemanticsLabel('Inequalities'), findsOneWidget);
     },
@@ -122,7 +122,7 @@ void main() {
     expect(find.bySemanticsLabel('Calculator'), findsOneWidget);
     expect(
       (tester.widget<Icon>(find.byIcon(Icons.calculate_rounded))).color,
-      theme.surface,
+      theme.textPrimary,
     );
   });
 

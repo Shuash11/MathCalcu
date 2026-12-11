@@ -127,15 +127,15 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
             child: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF334155).withValues(alpha: 0.1),
+                color: const Color(0xFF101018).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF334155).withValues(alpha: 0.3),
+                  color: const Color(0xFF101018).withValues(alpha: 0.3),
                 ),
               ),
               child: const Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: Color(0xFF334155),
+                color: Color(0xFF101018),
                 size: 18,
               ),
             ),
@@ -145,7 +145,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF334155), Color(0xFF334155)],
+                colors: [Color(0xFF101018), Color(0xFF101018)],
               ),
               borderRadius: BorderRadius.circular(14),
             ),
@@ -187,7 +187,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFF334155),
+        color: const Color(0xFF101018),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -202,7 +202,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
                 decoration: BoxDecoration(
                   gradient: active
                       ? const LinearGradient(
-                          colors: [Color(0xFF334155), Color(0xFF334155)],
+                          colors: [Color(0xFF101018), Color(0xFF101018)],
                         )
                       : null,
                   borderRadius: BorderRadius.circular(10),
@@ -231,7 +231,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
       return InputCard(
         title: 'Enter Center & Radius',
         formula: r'(x - h)^2 + (y - k)^2 = r^2',
-        color: const Color(0xFF334155),
+        color: const Color(0xFF101018),
         fields: [
           FieldDef(ctrl: _controller.hCtrl, label: 'h', hint: 'x of center'),
           FieldDef(ctrl: _controller.kCtrl, label: 'k', hint: 'y of center'),
@@ -243,7 +243,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
     }
     return EquationInputCard(
       ctrl: _controller.equationCtrl,
-      color: const Color(0xFF334155),
+      color: const Color(0xFF101018),
       buttonLabel: 'Find Center-Radius Form',
       onTap: _handleCompute,
     );

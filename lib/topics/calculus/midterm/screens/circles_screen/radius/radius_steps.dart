@@ -29,10 +29,10 @@ class RadiusStepsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF334155).withValues(alpha: 0.07),
+        color: const Color(0xFF101018).withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF334155).withValues(alpha: 0.25),
+          color: const Color(0xFF101018).withValues(alpha: 0.25),
         ),
       ),
       child: Column(
@@ -42,7 +42,7 @@ class RadiusStepsCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.list_alt_rounded,
-                color: const Color(0xFF334155).withValues(alpha: 0.8),
+                color: const Color(0xFF101018).withValues(alpha: 0.8),
                 size: 18,
               ),
               const SizedBox(width: 8),
@@ -51,7 +51,7 @@ class RadiusStepsCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF334155).withValues(alpha: 0.8),
+                  color: const Color(0xFF101018).withValues(alpha: 0.8),
                   letterSpacing: 1.4,
                 ),
               ),

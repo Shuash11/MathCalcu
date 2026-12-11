@@ -399,13 +399,13 @@ class AppTheme {
   static ThemeData light() {
     return ThemeData(
       brightness: Brightness.light,
-      scaffoldBackgroundColor: const Color(0xFFF4F4F1),
+      scaffoldBackgroundColor: const Color(0xFFF6F6F9),
       colorScheme: const ColorScheme.light(
-        primary: Color(0xFF334155),
-        secondary: Color(0xFF0C0C09),
+        primary: Color(0xFF101018),
+        secondary: Color(0xFF55555F),
         tertiary: Color(0xFF16A34A),
         surface: Color(0xFFFFFFFF),
-        onSurface: Color(0xFF1E1E28),
+        onSurface: Color(0xFF101018),
       ),
       useMaterial3: true,
     );
@@ -414,13 +414,13 @@ class AppTheme {
   static ThemeData dark() {
     return ThemeData(
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: const Color(0xFF1A1A2E),
+      scaffoldBackgroundColor: const Color(0xFF10101C),
       colorScheme: const ColorScheme.dark(
-        primary: Color(0xFFE9ECEF),
-        secondary: Color(0xFFF4F4F1),
+        primary: Color(0xFFF5F5F7),
+        secondary: Color(0xFF8E8E93),
         tertiary: Color(0xFF16A34A),
-        surface: Color(0xFF232340),
-        onSurface: Color(0xFFF4F4F1),
+        surface: Color(0xFF1B1B2C),
+        onSurface: Color(0xFFF5F5F7),
       ),
       useMaterial3: true,
     );

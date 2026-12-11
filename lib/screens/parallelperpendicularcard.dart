@@ -20,7 +20,7 @@ class _ParallelPerpendicularModuleCardState
   bool _pressed = false;
   bool _hovered = false;
 
-  static const Color _indigo = Color(0xFF334155);
+  static const Color _indigo = Color(0xFF101018);
   static const Color _sky = Color(0xFFE8E6E2);
   static const double _baseDesignWidth = 400.0;
 

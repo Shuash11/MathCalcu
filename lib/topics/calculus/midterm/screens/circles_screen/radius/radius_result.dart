@@ -14,13 +14,13 @@ class RadiusResultCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF334155).withValues(alpha: 0.2),
-            const Color(0xFF334155).withValues(alpha: 0.1),
+            const Color(0xFF101018).withValues(alpha: 0.2),
+            const Color(0xFF101018).withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF334155).withValues(alpha: 0.3),
+          color: const Color(0xFF101018).withValues(alpha: 0.3),
           width: 1.5,
         ),
       ),
@@ -51,7 +51,7 @@ class RadiusResultCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF334155),
+                  color: Color(0xFF101018),
                 ),
               ),
             ],

@@ -393,7 +393,7 @@ class _SlopeScreenState extends State<SlopeScreen> {
         border: Border.all(
           color: _showCompareSection
               ? const Color(0xFF4ECDC4).withValues(alpha: 0.3)
-              : const Color(0xFF334155).withValues(alpha: 0.15),
+              : const Color(0xFF101018).withValues(alpha: 0.15),
         ),
       ),
       child: Row(
@@ -409,7 +409,7 @@ class _SlopeScreenState extends State<SlopeScreen> {
               border: Border.all(
                 color: _showCompareSection
                     ? const Color(0xFF4ECDC4)
-                    : const Color(0xFF334155).withValues(alpha: 0.3),
+                    : const Color(0xFF101018).withValues(alpha: 0.3),
                 width: 2,
               ),
             ),
@@ -440,7 +440,7 @@ class _SlopeScreenState extends State<SlopeScreen> {
                 : Icons.expand_more_rounded,
             color: _showCompareSection
                 ? const Color(0xFF4ECDC4)
-                : const Color(0xFF334155).withValues(alpha: 0.5),
+                : const Color(0xFF101018).withValues(alpha: 0.5),
           ),
         ],
       ),

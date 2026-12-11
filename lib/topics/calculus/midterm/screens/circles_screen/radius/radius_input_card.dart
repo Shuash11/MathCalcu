@@ -73,17 +73,17 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: const Color(0xFF334155).withValues(alpha: 0.15),
+          color: const Color(0xFF101018).withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-            color: const Color(0xFF334155).withValues(alpha: 0.35),
+            color: const Color(0xFF101018).withValues(alpha: 0.35),
             width: 1,
           ),
         ),
         child: Text(
           char,
           style: const TextStyle(
-            color: Color(0xFF334155),
+            color: Color(0xFF101018),
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),
@@ -135,7 +135,7 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
               color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
             ),
             filled: true,
-            fillColor: const Color(0xFF334155),
+            fillColor: const Color(0xFF101018),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
@@ -143,7 +143,7 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(
-                color: Color(0xFF334155),
+                color: Color(0xFF101018),
                 width: 1.5,
               ),
             ),

@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 class ModmatTheme {
-  static const Color primary = Color(0xFF0D9488);
-  static const Color secondary = Color(0xFF14B8A6);
-  static const Color accent = Color(0xFF5EEAD4);
-  static const Color background = Color(0xFFF0FDFA);
+  static const Color primary = Color(0xFF1C1C22);
+  static const Color secondary = Color(0xFF3A3A44);
+  static const Color accent = Color(0xFFEDEDEF);
+  static const Color background = Color(0xFFF6F6F9);
   static const Color card = Color(0xFFFFFFFF);
-  static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF475569);
+  static const Color textPrimary = Color(0xFF101018);
+  static const Color textSecondary = Color(0xFF5A5A66);
   static const Color error = Color(0xFFEF4444);
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);
 
-  static const Color tealLight = Color(0xFFCCFBF1);
-  static const Color tealDark = Color(0xFF0F766E);
+  static const Color tealLight = Color(0xFFEBEBEF);
+  static const Color tealDark = Color(0xFF101018);
 
   static TextStyle titleStyle(BuildContext context) => const TextStyle(
     fontSize: 28,

@@ -25,7 +25,7 @@ class CenterInputSection extends StatelessWidget {
         _PointCard(
           label: 'Point A  —  Endpoint 1',
           subtitle: '(x1, y1)',
-          color: const Color(0xFF334155),
+          color: const Color(0xFF101018),
           xCtrl: controller.x1Ctrl,
           yCtrl: controller.y1Ctrl,
           xFocus: x1Focus,
@@ -38,7 +38,7 @@ class CenterInputSection extends StatelessWidget {
         _PointCard(
           label: 'Point B  —  Endpoint 2',
           subtitle: '(x2, y2)',
-          color: const Color(0xFF334155),
+          color: const Color(0xFF101018),
           xCtrl: controller.x2Ctrl,
           yCtrl: controller.y2Ctrl,
           xFocus: x2Focus,
@@ -302,7 +302,7 @@ class _FieldState extends State<_Field> {
               color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
             ),
             filled: true,
-            fillColor: const Color(0xFF334155),
+            fillColor: const Color(0xFF101018),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
@@ -338,10 +338,10 @@ class _ActionButtons extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: const Color(0xFF334155).withValues(alpha: 0.08),
+                color: const Color(0xFF101018).withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF334155).withValues(alpha: 0.3),
+                  color: const Color(0xFF101018).withValues(alpha: 0.3),
                 ),
               ),
               child: const Center(
@@ -350,7 +350,7 @@ class _ActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF334155),
+                    color: Color(0xFF101018),
                   ),
                 ),
               ),
@@ -366,12 +366,12 @@ class _ActionButtons extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF334155), Color(0xFF334155)],
+                  colors: [Color(0xFF101018), Color(0xFF101018)],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF334155).withValues(alpha: 0.3),
+                    color: const Color(0xFF101018).withValues(alpha: 0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),

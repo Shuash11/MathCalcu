@@ -1,23 +1,13 @@
 import 'package:calculus_system/core/curriculum_registry.dart';
 import 'package:calculus_system/core/module_registry.dart';
-import 'package:calculus_system/screens/inequality.dart';
-import 'package:calculus_system/shared/widgets/accessible_back_button.dart';
+import 'package:calculus_system/shared/widgets/module_card.dart';
+import 'package:calculus_system/shared/widgets/picker_header.dart';
 import 'package:calculus_system/shared/widgets/curriculum_result_card.dart';
 import 'package:calculus_system/shared/widgets/empty_state.dart';
-import 'package:calculus_system/shared/widgets/responsive_text.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-
-import 'distancecard.dart';
-import 'slopecard.dart';
-import 'midpointcard.dart';
-import 'pointslopecard.dart';
-import 'y_intercept_card.dart';
-import 'circlecard.dart';
-import 'twopointslopecard.dart';
-import 'parallelperpendicularcard.dart';
 
 class CategoryPickerScreen extends StatefulWidget {
   const CategoryPickerScreen({super.key});
@@ -105,25 +95,14 @@ class _CategoryPickerScreenState extends State<CategoryPickerScreen>
   }
 
   Widget _buildModuleCard(ModuleEntry module) {
-    final label = module.label.toLowerCase();
-    if (label == 'inequalities') return InequalityModuleCard(module: module);
-    if (label == 'slope') return SlopeModuleCard(module: module);
-    if (label == 'distance') return DistanceModuleCard(module: module);
-    if (label == 'midpoint') return MidpointModuleCard(module: module);
-    if (label == 'point-slope' || label == 'pointslope') {
-      return PointSlopeModuleCard(module: module);
-    }
-    if (label == 'slope-intercept-form') {
-      return YInterceptModuleCard(module: module);
-    }
-    if (label == 'parallel-perpendicular') {
-      return ParallelPerpendicularModuleCard(module: module);
-    }
-    if (label == 'circle') return CircleModuleCard(module: module);
-    if (label == 'two-point slope' || label == 'twopointslope') {
-      return TwoPointSlopeModuleCard(module: module);
-    }
-    return _ModuleCard(module: module);
+    // Uniform rows (dashboard style): every module uses the shared
+    // ModuleCard — no bespoke decorative oversized cards.
+    return ModuleCard(
+      icon: module.icon,
+      title: module.label,
+      subtitle: module.subtitle,
+      onTap: () => context.push(module.route),
+    );
   }
 
   Widget _buildSearchBar(ThemeProvider theme) {
@@ -180,7 +159,23 @@ class _CategoryPickerScreenState extends State<CategoryPickerScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Fixed header — never participates in scroll layout
-            _CategoryHeader(moduleCount: _modules.length, theme: theme),
+            PickerHeader(
+              title: 'Midterm',
+              subtitle: '${_modules.length} topics available',
+              icon: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: theme.cardSecondary,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.school_rounded,
+                  color: theme.textPrimary,
+                  size: 24,
+                ),
+              ),
+            ),
             _buildSearchBar(theme),
             // List takes the remaining bounded space
             Expanded(
@@ -218,178 +213,6 @@ class _CategoryPickerScreenState extends State<CategoryPickerScreen>
                     ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Header ────────────────────────────────────────────────────────────────────
-
-class _CategoryHeader extends StatelessWidget {
-  final int moduleCount;
-  final ThemeProvider theme;
-
-  const _CategoryHeader({required this.moduleCount, required this.theme});
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = theme.accentColor;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(28, 48, 28, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // P1-1: 48dp Material back target with Semantics + tooltip.
-              const AccessibleBackButton(),
-              // Accent bar
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Image.asset('assets/images/app_icon.png', width: 42, height: 42),
-              const SizedBox(width: 10),
-              // Expanded: the FittedBox only scales down under bounded
-              // width — a non-flex Row child gets unbounded main-axis
-              // width and the 42px title overflows on narrow phones.
-              Expanded(
-                child: ResponsiveText(
-                  'MathCalc',
-                  style: TextStyle(
-                    fontSize: 42,
-                    fontWeight: FontWeight.w700,
-                    color: theme.textPrimary,
-                    height: 1.1,
-                    letterSpacing: -1.5,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.only(left: 52),
-            child: Text(
-              '$moduleCount topics available',
-              style: TextStyle(fontSize: 15, color: theme.textSecondary),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── Default card for unregistered modules ─────────────────────────────────────
-
-class _ModuleCard extends StatefulWidget {
-  final ModuleEntry module;
-  const _ModuleCard({required this.module});
-
-  @override
-  State<_ModuleCard> createState() => _ModuleCardState();
-}
-
-class _ModuleCardState extends State<_ModuleCard> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = context.read<ThemeProvider>();
-    final accent = theme.accentColor;
-
-    // P1-1: keyboard-focusable card with Semantics label + 48dp arrow hit.
-    return Semantics(
-      label: '${widget.module.label}, ${widget.module.subtitle}',
-      button: true,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () => context.push(widget.module.route),
-          onHighlightChanged: (h) => setState(() => _pressed = h),
-          child: AnimatedScale(
-            scale: _pressed ? 0.97 : 1.0,
-            duration: const Duration(milliseconds: 100),
-            child: Container(
-              decoration: BoxDecoration(
-                color: theme.card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: accent.withValues(alpha: 0.18)),
-                boxShadow: [
-                  BoxShadow(
-                    color: accent.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.all(24),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(widget.module.icon, color: accent),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          widget.module.label,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: theme.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          widget.module.subtitle,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: theme.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      color: accent.withValues(alpha: 0.6),
-                      size: 16,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );

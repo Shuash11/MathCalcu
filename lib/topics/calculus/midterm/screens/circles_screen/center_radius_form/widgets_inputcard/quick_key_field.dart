@@ -99,7 +99,7 @@ class _LabeledQuickKeyFieldState extends State<LabeledQuickKeyField>
               fontWeight: FontWeight.normal,
             ),
             filled: true,
-            fillColor: const Color(0xFF334155),
+            fillColor: const Color(0xFF101018),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,

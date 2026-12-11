@@ -60,7 +60,7 @@ class _MathInputFieldState extends State<MathInputField> {
                   ? theme.accentColor.withValues(alpha: 0.6)
                   : (theme.isDark
                             ? const Color(0xFFE9ECEF)
-                            : const Color(0xFF334155))
+                            : const Color(0xFF101018))
                         .withValues(alpha: 0.2),
               width: 1,
             ),

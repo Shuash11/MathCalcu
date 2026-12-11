@@ -12,7 +12,7 @@ class DeveloperTile extends StatefulWidget {
     super.key,
     required this.developer,
     required this.index,
-    this.accent = const Color(0xFF334155),
+    this.accent = const Color(0xFF101018),
   });
 
   @override
@@ -22,13 +22,14 @@ class DeveloperTile extends StatefulWidget {
 class _DeveloperTileState extends State<DeveloperTile> {
   bool _expanded = false;
 
+  // Uniform grey avatars (dashboard style: no rainbow initials).
   static const _avatarColors = [
-    Color(0xFF334155),
-    Color(0xFF16A34A),
-    Color(0xFFDC2626),
-    Color(0xFFD97706),
-    Color(0xFF0C0C09),
-    Color(0xFF334155),
+    Color(0xFF1C1C22),
+    Color(0xFF2A2A33),
+    Color(0xFF3A3A44),
+    Color(0xFF55555F),
+    Color(0xFF101018),
+    Color(0xFF23233A),
   ];
 
   @override

@@ -102,8 +102,8 @@ class CircleCardPickerScreen extends StatelessWidget {
       gradient: LinearGradient(
         colors: [
           Colors.transparent,
-          Color(0x4D334155),
-          Color(0x33334155),
+          Color(0x4D101018),
+          Color(0x33101018),
           Colors.transparent,
         ],
       ),
@@ -116,7 +116,7 @@ class CircleCardPickerScreen extends StatelessWidget {
 class _PickerHeader extends StatelessWidget {
   const _PickerHeader();
 
-  static const Color _accent = Color(0xFF334155);
+  static const Color _accent = Color(0xFF101018);
 
   @override
   Widget build(BuildContext context) {
@@ -232,19 +232,19 @@ class _OrbitBadgeState extends State<_OrbitBadge>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF334155).withValues(alpha: 0.4),
+                color: const Color(0xFF101018).withValues(alpha: 0.4),
                 width: 1.5,
               ),
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFF334155).withValues(alpha: 0.25),
-                  const Color(0xFF334155).withValues(alpha: 0.08),
+                  const Color(0xFF101018).withValues(alpha: 0.25),
+                  const Color(0xFF101018).withValues(alpha: 0.08),
                 ],
               ),
             ),
             child: const Icon(
               Icons.trip_origin_rounded,
-              color: Color(0xFF334155),
+              color: Color(0xFF101018),
               size: 18,
             ),
           ),
@@ -268,7 +268,7 @@ class _OrbitRingPainter extends CustomPainter {
       center,
       radius,
       Paint()
-        ..color = const Color(0xFF334155).withValues(alpha: 0.2)
+        ..color = const Color(0xFF101018).withValues(alpha: 0.2)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -281,9 +281,9 @@ class _OrbitRingPainter extends CustomPainter {
     canvas.drawCircle(
       dot,
       5,
-      Paint()..color = const Color(0xFF334155).withValues(alpha: 0.3),
+      Paint()..color = const Color(0xFF101018).withValues(alpha: 0.3),
     );
-    canvas.drawCircle(dot, 2.5, Paint()..color = const Color(0xFF334155));
+    canvas.drawCircle(dot, 2.5, Paint()..color = const Color(0xFF101018));
   }
 
   @override

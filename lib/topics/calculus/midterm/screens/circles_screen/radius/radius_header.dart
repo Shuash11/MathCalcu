@@ -12,15 +12,15 @@ class RadiusHeader extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFF334155).withValues(alpha: 0.1),
+              color: const Color(0xFF101018).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF334155).withValues(alpha: 0.3),
+                color: const Color(0xFF101018).withValues(alpha: 0.3),
               ),
             ),
             child: const Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: Color(0xFF334155),
+              color: Color(0xFF101018),
               size: 18,
             ),
           ),
@@ -30,7 +30,7 @@ class RadiusHeader extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF334155), Color(0xFF334155)],
+              colors: [Color(0xFF101018), Color(0xFF101018)],
             ),
             borderRadius: BorderRadius.circular(16),
           ),

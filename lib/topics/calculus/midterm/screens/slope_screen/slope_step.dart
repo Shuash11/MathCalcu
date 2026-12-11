@@ -39,7 +39,7 @@ class SlopeStepItem extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF334155).withValues(alpha: 0.6),
+                      color: const Color(0xFF101018).withValues(alpha: 0.6),
                       letterSpacing: 0.5,
                       height: 1.4,
                     ),
@@ -55,7 +55,7 @@ class SlopeStepItem extends StatelessWidget {
                       color: context.watch<ThemeProvider>().card,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: const Color(0xFF334155).withValues(alpha: 0.2),
+                        color: const Color(0xFF101018).withValues(alpha: 0.2),
                       ),
                     ),
                     child: SingleChildScrollView(
@@ -135,8 +135,8 @@ class _TimelineRail extends StatelessWidget {
             height: 24,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF334155).withValues(alpha: 0.15),
-              border: Border.all(color: const Color(0xFF334155), width: 1.5),
+              color: const Color(0xFF101018).withValues(alpha: 0.15),
+              border: Border.all(color: const Color(0xFF101018), width: 1.5),
             ),
             child: Center(
               child: Text(
@@ -144,7 +144,7 @@ class _TimelineRail extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF334155),
+                  color: Color(0xFF101018),
                 ),
               ),
             ),
@@ -153,7 +153,7 @@ class _TimelineRail extends StatelessWidget {
             Expanded(
               child: Container(
                 width: 1.5,
-                color: const Color(0xFF334155).withValues(alpha: 0.2),
+                color: const Color(0xFF101018).withValues(alpha: 0.2),
                 margin: const EdgeInsets.symmetric(vertical: 3),
               ),
             ),
@@ -177,13 +177,13 @@ class _FinalBox extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF334155).withValues(alpha: 0.18),
-            const Color(0xFF334155).withValues(alpha: 0.08),
+            const Color(0xFF101018).withValues(alpha: 0.18),
+            const Color(0xFF101018).withValues(alpha: 0.08),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF334155).withValues(alpha: 0.4),
+          color: const Color(0xFF101018).withValues(alpha: 0.4),
           width: 1.5,
         ),
       ),
@@ -192,10 +192,10 @@ class _FinalBox extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF334155).withValues(alpha: 0.15),
+              color: const Color(0xFF101018).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF334155).withValues(alpha: 0.35),
+                color: const Color(0xFF101018).withValues(alpha: 0.35),
               ),
             ),
             child: Text(
@@ -203,7 +203,7 @@ class _FinalBox extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF334155),
+                color: Color(0xFF101018),
                 letterSpacing: 1.2,
               ),
             ),

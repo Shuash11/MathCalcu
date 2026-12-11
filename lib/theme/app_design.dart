@@ -28,24 +28,24 @@ class AppDesign {
   static const double glassShadowOpacity = 0.10;
   static const double glassShadowBlur = 20.0;
 
-  // App theme — Slate Gray
+  // App theme — Monochrome (dashboard style)
   static const app = AppDesign(
-    accent: Color(0xFF334155),
-    accentLight: Color(0xFF3D4F6A),
+    accent: Color(0xFF101018),
+    accentLight: Color(0xFF8E8E93),
     headerGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFF334155), Color(0xFF222E3D)],
+      colors: [Color(0xFF1C1C22), Color(0xFF101018)],
     ),
     cardGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0x1A334155), Color(0x0A334155)],
+      colors: [Color(0x1A101018), Color(0x0A101018)],
     ),
     cardGradientHover: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0x2E334155), Color(0x14334155)],
+      colors: [Color(0x2E101018), Color(0x14101018)],
     ),
   );
 }

@@ -66,7 +66,7 @@ class _SlopeInputFieldState extends State<SlopeInputField> {
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: isFocused
-                  ? const Color(0xFF334155)
+                  ? const Color(0xFF101018)
                   : context.watch<ThemeProvider>().textSecondary,
             ),
           ),
@@ -77,8 +77,8 @@ class _SlopeInputFieldState extends State<SlopeInputField> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isFocused
-                    ? const Color(0xFF334155)
-                    : const Color(0xFF334155).withValues(alpha: 0.2),
+                    ? const Color(0xFF101018)
+                    : const Color(0xFF101018).withValues(alpha: 0.2),
                 width: isFocused ? 2 : 1.5,
               ),
             ),
@@ -103,7 +103,7 @@ class _SlopeInputFieldState extends State<SlopeInputField> {
                     vertical: 14,
                   ),
                 ),
-                cursorColor: const Color(0xFF334155),
+                cursorColor: const Color(0xFF101018),
               ),
             ),
           ),

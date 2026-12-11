@@ -18,8 +18,8 @@ import 'package:calculus_system/shared/widgets/accent_glow.dart';
 class InequalityCardPickerScreen extends StatelessWidget {
   const InequalityCardPickerScreen({super.key});
 
-  static const Color _purple = Color(0xFF334155);
-  static const Color _teal = Color(0xFF2DD4BF);
+  static const Color _purple = Color(0xFF101018);
+  static const Color _teal = Color(0xFF101018);
 
   @override
   Widget build(BuildContext context) {
@@ -116,8 +116,8 @@ class InequalityCardPickerScreen extends StatelessWidget {
       gradient: LinearGradient(
         colors: [
           Colors.transparent,
-          Color(0x4D334155),
-          Color(0x332DD4BF),
+          Color(0x4D101018),
+          Color(0x33101018),
           Colors.transparent,
         ],
       ),
@@ -130,8 +130,8 @@ class InequalityCardPickerScreen extends StatelessWidget {
 class _PickerHeader extends StatelessWidget {
   const _PickerHeader();
 
-  static const Color _teal = Color(0xFF2DD4BF);
-  static const Color _purple = Color(0xFF334155);
+  static const Color _teal = Color(0xFF101018);
+  static const Color _purple = Color(0xFF101018);
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -175,7 +175,7 @@ class _PickerHeader extends StatelessWidget {
               const SizedBox(width: 4),
               _dot(_teal),
               const SizedBox(width: 4),
-              _dot(const Color(0xFF14B8A6)),
+              _dot(const Color(0xFF101018)),
             ],
           ),
         ),
@@ -247,13 +247,13 @@ class _OrbitBadgeState extends State<_OrbitBadge>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF334155).withValues(alpha: 0.4),
+                color: const Color(0xFF101018).withValues(alpha: 0.4),
                 width: 1.5,
               ),
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFF334155).withValues(alpha: 0.25),
-                  const Color(0xFF2DD4BF).withValues(alpha: 0.08),
+                  const Color(0xFF101018).withValues(alpha: 0.25),
+                  const Color(0xFF101018).withValues(alpha: 0.08),
                 ],
               ),
             ),
@@ -283,7 +283,7 @@ class _OrbitRingPainter extends CustomPainter {
       center,
       radius,
       Paint()
-        ..color = const Color(0xFF334155).withValues(alpha: 0.2)
+        ..color = const Color(0xFF101018).withValues(alpha: 0.2)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -296,9 +296,9 @@ class _OrbitRingPainter extends CustomPainter {
     canvas.drawCircle(
       dot,
       5,
-      Paint()..color = const Color(0xFF2DD4BF).withValues(alpha: 0.3),
+      Paint()..color = const Color(0xFF101018).withValues(alpha: 0.3),
     );
-    canvas.drawCircle(dot, 2.5, Paint()..color = const Color(0xFF2DD4BF));
+    canvas.drawCircle(dot, 2.5, Paint()..color = const Color(0xFF101018));
   }
 
   @override

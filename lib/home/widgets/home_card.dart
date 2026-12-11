@@ -29,6 +29,11 @@ class _HomeCardState extends State<HomeCard> {
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
 
+    // Uniform icon ink (dashboard style): every HomeCard icon is the
+    // theme primary colour on a plain neutral circle — the per-card
+    // accent is accepted for API compatibility but no longer colours it.
+    final iconColor = theme.textPrimary;
+
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -45,7 +50,7 @@ class _HomeCardState extends State<HomeCard> {
             duration: const Duration(milliseconds: 260),
             curve: Curves.easeOutCubic,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(24),
               gradient: LinearGradient(
                 colors: [
                   theme.card.withValues(alpha: _hovered ? 0.90 : 0.85),
@@ -55,12 +60,16 @@ class _HomeCardState extends State<HomeCard> {
                 end: Alignment.bottomRight,
               ),
               border: Border.all(
-                color: widget.accent.withValues(alpha: 0.15),
+                color: theme.textPrimary.withValues(
+                  alpha: _hovered ? 0.18 : 0.08,
+                ),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: widget.accent.withValues(alpha: 0.10),
+                  color: Colors.black.withValues(
+                    alpha: theme.isDark ? 0.35 : 0.12,
+                  ),
                   blurRadius: 20,
                   offset: const Offset(0, 8),
                 ),
@@ -68,10 +77,10 @@ class _HomeCardState extends State<HomeCard> {
             ),
             child: Material(
               color: Colors.transparent,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(24),
               child: InkWell(
                 excludeFromSemantics: true,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(24),
                 onTap: widget.onTap,
                 onHighlightChanged: (highlighted) =>
                     setState(() => _pressed = highlighted),
@@ -88,29 +97,18 @@ class _HomeCardState extends State<HomeCard> {
                         height: 52,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            colors: [
-                              widget.accent,
-                              widget.accent.withValues(alpha: 0.7),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          color: theme.cardSecondary,
                           boxShadow: [
                             BoxShadow(
-                              color: widget.accent.withValues(alpha: 0.3),
+                              color: Colors.black.withValues(
+                                alpha: theme.isDark ? 0.35 : 0.12,
+                              ),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                        child: Icon(
-                          widget.icon,
-                          size: 24,
-                          color: widget.accent.computeLuminance() > 0.4
-                              ? theme.surface
-                              : Colors.white,
-                        ),
+                        child: Icon(widget.icon, size: 24, color: iconColor),
                       ),
                       const SizedBox(height: 14),
                       ResponsiveText(

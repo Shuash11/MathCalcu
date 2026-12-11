@@ -78,7 +78,7 @@ class _FindingRadiusScreenState extends State<FindingRadiusScreen> {
               // Point on circle (x, y)
               RadiusInputCard(
                 label: 'Point on the Circle',
-                color: const Color(0xFF334155),
+                color: const Color(0xFF101018),
                 icon: Icons.circle_outlined,
                 leftController: _ctrl.xCtrl,
                 leftLabel: 'x',
@@ -98,7 +98,7 @@ class _FindingRadiusScreenState extends State<FindingRadiusScreen> {
               // Center (h, k)
               RadiusInputCard(
                 label: 'Center of the Circle',
-                color: const Color(0xFF334155),
+                color: const Color(0xFF101018),
                 icon: Icons.adjust_rounded,
                 leftController: _ctrl.hCtrl,
                 leftLabel: 'h',

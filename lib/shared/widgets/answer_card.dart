@@ -60,7 +60,11 @@ class _AnswerCardState extends State<AnswerCard>
   Widget build(BuildContext context) {
     if (widget.result.hasError) return const SizedBox.shrink();
 
-    final accent = widget.accentColor;
+    // Monochrome premium: answer glow/border in soft primary (white in
+    // dark mode), answer text already theme.textPrimary. The supplied
+    // accentColor is accepted for API compatibility.
+    final theme = context.watch<ThemeProvider>();
+    final accent = theme.textPrimary;
 
     return ScaleTransition(
       scale: _scale,
@@ -80,6 +84,21 @@ class _AnswerCardState extends State<AnswerCard>
             ),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: accent.withValues(alpha: 0.3), width: 1),
+            boxShadow: [
+              if (theme.isDark)
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.14),
+                  blurRadius: 28,
+                  offset: const Offset(0, 0),
+                ),
+              BoxShadow(
+                color: Colors.black.withValues(
+                  alpha: theme.isDark ? 0.35 : 0.12,
+                ),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
           child: Row(
             children: [

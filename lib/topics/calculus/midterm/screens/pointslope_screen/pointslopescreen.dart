@@ -258,22 +258,22 @@ class _PointSlopeScreenState extends State<PointSlopeScreen>
                                   icon: const Icon(
                                     Icons.receipt_long_rounded,
                                     size: 14,
-                                    color: Color(0xFF334155),
+                                    color: Color(0xFF101018),
                                   ),
                                   label: const Text(
                                     'Show Steps',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF334155),
+                                      color: Color(0xFF101018),
                                     ),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     side: BorderSide(
-                                      color: const Color(0xFF334155)
+                                      color: const Color(0xFF101018)
                                           .withValues(alpha: 0.35),
                                     ),
-                                    backgroundColor: const Color(0xFF334155)
+                                    backgroundColor: const Color(0xFF101018)
                                         .withValues(alpha: 0.08),
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 8,

@@ -21,10 +21,10 @@ class RadiusActionButtons extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: const Color(0xFF334155).withValues(alpha: 0.08),
+                color: const Color(0xFF101018).withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF334155).withValues(alpha: 0.3),
+                  color: const Color(0xFF101018).withValues(alpha: 0.3),
                 ),
               ),
               child: const Center(
@@ -33,7 +33,7 @@ class RadiusActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF334155),
+                    color: Color(0xFF101018),
                   ),
                 ),
               ),
@@ -50,12 +50,12 @@ class RadiusActionButtons extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF334155), Color(0xFF334155)],
+                  colors: [Color(0xFF101018), Color(0xFF101018)],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF334155).withValues(alpha: 0.3),
+                    color: const Color(0xFF101018).withValues(alpha: 0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),

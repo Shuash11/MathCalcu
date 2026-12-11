@@ -207,8 +207,8 @@ class _DistancescreenState extends State<Distancescreen>
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: context.watch<ThemeProvider>().isLight
-                    ? const Color(0xFF334155).withValues(alpha: 0.15)
-                    : const Color(0xFF334155).withValues(alpha: 0.15),
+                    ? const Color(0xFF101018).withValues(alpha: 0.15)
+                    : const Color(0xFF101018).withValues(alpha: 0.15),
                 width: 1,
               ),
             ),
@@ -390,10 +390,10 @@ class _DistancescreenState extends State<Distancescreen>
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: context.watch<ThemeProvider>().isLight
-                        ? const Color(0xFF334155).withValues(alpha: 0.1)
-                        : const Color(0xFF334155).withValues(alpha: 0.1),
+                        ? const Color(0xFF101018).withValues(alpha: 0.1)
+                        : const Color(0xFF101018).withValues(alpha: 0.1),
                   ),
-                ).copyWith(border: Border.all(color: const Color(0x1F334155))),
+                ).copyWith(border: Border.all(color: const Color(0x1F101018))),
                 padding: const EdgeInsets.all(4),
                 child: Row(
                   children: [
@@ -478,7 +478,7 @@ class _DistancescreenState extends State<Distancescreen>
                       padding: EdgeInsets.only(top: 22),
                       child: Icon(
                         Icons.arrow_forward_rounded,
-                        color: Color(0x4D334155),
+                        color: Color(0x4D101018),
                         size: 20,
                       ),
                     ),
@@ -536,7 +536,7 @@ class _DistancescreenState extends State<Distancescreen>
                             height: 6,
                             decoration: const BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(0x4D334155),
+                              color: Color(0x4D101018),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -545,7 +545,7 @@ class _DistancescreenState extends State<Distancescreen>
                             height: 6,
                             decoration: const BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(0x26334155),
+                              color: Color(0x26101018),
                             ),
                           ),
                         ],

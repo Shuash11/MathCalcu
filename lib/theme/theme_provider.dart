@@ -14,10 +14,10 @@ class ThemeProvider extends ChangeNotifier {
 
   // Dark mode token getters
   Color get surface =>
-      _isDark ? const Color(0xFF1A1A2E) : const Color(0xFFF4F4F1);
-  Color get card => _isDark ? const Color(0xFF232340) : const Color(0xFFFFFFFF);
+      _isDark ? const Color(0xFF10101C) : const Color(0xFFF6F6F9);
+  Color get card => _isDark ? const Color(0xFF1B1B2C) : const Color(0xFFFFFFFF);
   Color get cardSecondary =>
-      _isDark ? const Color(0xFF2A2A4A) : const Color(0xFFE8E6E2);
+      _isDark ? const Color(0xFF23233A) : const Color(0xFFE9E9F0);
   Color get textPrimary =>
       _isDark ? const Color(0xFFF4F4F1) : const Color(0xFF0C0C09);
   Color get textSecondary => _isDark
@@ -27,7 +27,17 @@ class ThemeProvider extends ChangeNotifier {
       ? Colors.black.withValues(alpha: 0.2)
       : Colors.black.withValues(alpha: 0.08);
   Color get accentColor =>
-      _isDark ? const Color(0xFFE9ECEF) : const Color(0xFF334155);
+      _isDark ? const Color(0xFFF5F5F7) : const Color(0xFF101018);
+
+  /// Monochrome brand tokens (dashboard style): filled-pill colour is
+  /// soft white in dark mode / near-black in light mode; [onBrandPurple]
+  /// is its inverse ink. [brandTeal] is a reserved neutral grey.
+  Color get brandPurple =>
+      _isDark ? const Color(0xFFF5F5F7) : const Color(0xFF101018);
+  Color get onBrandPurple =>
+      _isDark ? const Color(0xFF101018) : const Color(0xFFF6F6F9);
+  Color get brandTeal =>
+      _isDark ? const Color(0xFFA3A3B3) : const Color(0xFF5A5A66);
 
   /// Theme-aware ModMat teal for icons and text on [card].
   /// Static teals cannot pass in both modes (0D9488 fails light,

@@ -112,8 +112,30 @@ class SolutionStepCard extends StatelessWidget {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
+                    // Premium step glow: soft white halo in dark mode,
+                    // quiet neutral shadow in light mode.
                     color: FinalsTheme.cardSecondary(context),
                     borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: FinalsTheme.textPrimary(context).withValues(
+                        alpha: FinalsTheme.isLight(context) ? 0.08 : 0.12,
+                      ),
+                    ),
+                    boxShadow: [
+                      if (!FinalsTheme.isLight(context))
+                        BoxShadow(
+                          color: Colors.white.withValues(alpha: 0.07),
+                          blurRadius: 18,
+                          offset: const Offset(0, 0),
+                        ),
+                      BoxShadow(
+                        color: Colors.black.withValues(
+                          alpha: FinalsTheme.isLight(context) ? 0.08 : 0.25,
+                        ),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: mathContent,
                 ),
