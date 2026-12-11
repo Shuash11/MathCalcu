@@ -206,9 +206,9 @@ class _DistancescreenState extends State<Distancescreen>
               color: context.watch<ThemeProvider>().card,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: context.watch<ThemeProvider>().isLight
-                    ? const Color(0xFF101018).withValues(alpha: 0.15)
-                    : const Color(0xFF101018).withValues(alpha: 0.15),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.15,
+                ),
                 width: 1,
               ),
             ),
@@ -385,15 +385,24 @@ class _DistancescreenState extends State<Distancescreen>
 
               // -- Mode toggle ------------------------------
               Container(
-                decoration: BoxDecoration(
-                  color: context.watch<ThemeProvider>().card,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: context.watch<ThemeProvider>().isLight
-                        ? const Color(0xFF101018).withValues(alpha: 0.1)
-                        : const Color(0xFF101018).withValues(alpha: 0.1),
-                  ),
-                ).copyWith(border: Border.all(color: const Color(0x1F101018))),
+                decoration:
+                    BoxDecoration(
+                      color: context.watch<ThemeProvider>().card,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: context
+                            .watch<ThemeProvider>()
+                            .textPrimary
+                            .withValues(alpha: 0.1),
+                      ),
+                    ).copyWith(
+                      border: Border.all(
+                        color: context
+                            .watch<ThemeProvider>()
+                            .textPrimary
+                            .withValues(alpha: 0.12),
+                      ),
+                    ),
                 padding: const EdgeInsets.all(4),
                 child: Row(
                   children: [
@@ -474,11 +483,14 @@ class _DistancescreenState extends State<Distancescreen>
                       ),
                     ),
                     const SizedBox(width: 12.0),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 22),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 22),
                       child: Icon(
                         Icons.arrow_forward_rounded,
-                        color: Color(0x4D101018),
+                        color: context
+                            .watch<ThemeProvider>()
+                            .textPrimary
+                            .withValues(alpha: 0.3),
                         size: 20,
                       ),
                     ),
@@ -534,18 +546,24 @@ class _DistancescreenState extends State<Distancescreen>
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(0x4D101018),
+                              color: context
+                                  .watch<ThemeProvider>()
+                                  .textPrimary
+                                  .withValues(alpha: 0.3),
                             ),
                           ),
                           const SizedBox(height: 6),
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(0x26101018),
+                              color: context
+                                  .watch<ThemeProvider>()
+                                  .textPrimary
+                                  .withValues(alpha: 0.15),
                             ),
                           ),
                         ],

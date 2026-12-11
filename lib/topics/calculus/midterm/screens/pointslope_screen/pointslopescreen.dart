@@ -231,27 +231,37 @@ class _PointSlopeScreenState extends State<PointSlopeScreen>
                               }
                               return SizedBox(
                                 width: double.infinity,
+                                // B016: accent token family (was fixed
+                                // #101018 — invisible button in dark mode).
                                 child: OutlinedButton.icon(
                                   onPressed: _openStepsModal,
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.receipt_long_rounded,
                                     size: 14,
-                                    color: Color(0xFF101018),
+                                    color: context
+                                        .watch<ThemeProvider>()
+                                        .accentColor,
                                   ),
-                                  label: const Text(
+                                  label: Text(
                                     'Show Steps',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF101018),
+                                      color: context
+                                          .watch<ThemeProvider>()
+                                          .accentColor,
                                     ),
                                   ),
                                   style: OutlinedButton.styleFrom(
                                     side: BorderSide(
-                                      color: const Color(0xFF101018)
+                                      color: context
+                                          .watch<ThemeProvider>()
+                                          .accentColor
                                           .withValues(alpha: 0.35),
                                     ),
-                                    backgroundColor: const Color(0xFF101018)
+                                    backgroundColor: context
+                                        .watch<ThemeProvider>()
+                                        .accentColor
                                         .withValues(alpha: 0.08),
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 8,

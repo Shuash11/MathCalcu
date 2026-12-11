@@ -255,6 +255,7 @@ void main() {
         buildFullApp(
           const FullScreenGraphScreen(
             title: 'Test Graph',
+            accentColor: Colors.blue,
             graph: InequalityGraph(result: result, accentColor: Colors.blue),
             keyInfo: [FullScreenInfoItem(label: 'Interval', value: '(3, ∞)')],
           ),

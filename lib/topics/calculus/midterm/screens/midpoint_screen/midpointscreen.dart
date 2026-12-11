@@ -345,7 +345,9 @@ class _MidpointScreenState extends State<MidpointScreen> {
             color: context.watch<ThemeProvider>().card,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFF101018).withValues(alpha: 0.15),
+              color: context.watch<ThemeProvider>().textPrimary.withValues(
+                alpha: 0.15,
+              ),
               width: 1,
             ),
           ),
@@ -749,7 +751,9 @@ class _MidpointScreenState extends State<MidpointScreen> {
                           height: 6,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: const Color(0xFF101018)
+                            color: context
+                                .watch<ThemeProvider>()
+                                .textPrimary
                                 .withValues(alpha: 0.3),
                           ),
                         ),
@@ -759,7 +763,9 @@ class _MidpointScreenState extends State<MidpointScreen> {
                           height: 6,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: const Color(0xFF101018)
+                            color: context
+                                .watch<ThemeProvider>()
+                                .textPrimary
                                 .withValues(alpha: 0.15),
                           ),
                         ),

@@ -46,7 +46,7 @@ class CircleCardPickerScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     const _PickerHeader(),
                     const SizedBox(height: 20),
-                    _divider(),
+                    _divider(context),
                     const SizedBox(height: 20),
 
                     // ── Cards wired in from their own files ──
@@ -96,14 +96,15 @@ class CircleCardPickerScreen extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(
+  // B016: divider gradient from token (was fixed #101018 alphas).
+  Widget _divider(BuildContext context) => Container(
     height: 1,
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       gradient: LinearGradient(
         colors: [
           Colors.transparent,
-          Color(0x4D101018),
-          Color(0x33101018),
+          context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.3),
+          context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.2),
           Colors.transparent,
         ],
       ),
@@ -115,8 +116,6 @@ class CircleCardPickerScreen extends StatelessWidget {
 
 class _PickerHeader extends StatelessWidget {
   const _PickerHeader();
-
-  static const Color _accent = Color(0xFF101018);
 
   @override
   Widget build(BuildContext context) {
@@ -144,18 +143,24 @@ class _PickerHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: _accent.withValues(alpha: 0.08),
+            color: context.watch<ThemeProvider>().textPrimary.withValues(
+              alpha: 0.08,
+            ),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _accent.withValues(alpha: 0.25)),
+            border: Border.all(
+              color: context.watch<ThemeProvider>().textPrimary.withValues(
+                alpha: 0.25,
+              ),
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _dot(_accent),
+              _dot(context.watch<ThemeProvider>().textPrimary),
               const SizedBox(width: 4),
-              _dot(_accent),
+              _dot(context.watch<ThemeProvider>().textPrimary),
               const SizedBox(width: 4),
-              _dot(_accent),
+              _dot(context.watch<ThemeProvider>().textPrimary),
             ],
           ),
         ),
@@ -221,7 +226,10 @@ class _OrbitBadgeState extends State<_OrbitBadge>
               child: AnimatedBuilder(
                 animation: _ctrl,
                 builder: (_, __) => CustomPaint(
-                  painter: _OrbitRingPainter(progress: _ctrl.value),
+                  painter: _OrbitRingPainter(
+                    progress: _ctrl.value,
+                    color: context.watch<ThemeProvider>().textPrimary,
+                  ),
                 ),
               ),
             ),
@@ -232,19 +240,25 @@ class _OrbitBadgeState extends State<_OrbitBadge>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF101018).withValues(alpha: 0.4),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.4,
+                ),
                 width: 1.5,
               ),
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFF101018).withValues(alpha: 0.25),
-                  const Color(0xFF101018).withValues(alpha: 0.08),
+                  context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.25,
+                  ),
+                  context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.08,
+                  ),
                 ],
               ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.trip_origin_rounded,
-              color: Color(0xFF101018),
+              color: context.watch<ThemeProvider>().textPrimary,
               size: 18,
             ),
           ),
@@ -257,7 +271,11 @@ class _OrbitBadgeState extends State<_OrbitBadge>
 class _OrbitRingPainter extends CustomPainter {
   final double progress;
 
-  const _OrbitRingPainter({required this.progress});
+  /// B016: ring/dot color from tokens (was fixed #101018 — invisible ring
+  /// in dark mode).
+  final Color color;
+
+  const _OrbitRingPainter({required this.progress, required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -268,7 +286,7 @@ class _OrbitRingPainter extends CustomPainter {
       center,
       radius,
       Paint()
-        ..color = const Color(0xFF101018).withValues(alpha: 0.2)
+        ..color = color.withValues(alpha: 0.2)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -278,17 +296,13 @@ class _OrbitRingPainter extends CustomPainter {
       center.dx + radius * cos(angle),
       center.dy + radius * sin(angle),
     );
-    canvas.drawCircle(
-      dot,
-      5,
-      Paint()..color = const Color(0xFF101018).withValues(alpha: 0.3),
-    );
-    canvas.drawCircle(dot, 2.5, Paint()..color = const Color(0xFF101018));
+    canvas.drawCircle(dot, 5, Paint()..color = color.withValues(alpha: 0.3));
+    canvas.drawCircle(dot, 2.5, Paint()..color = color);
   }
 
   @override
   bool shouldRepaint(covariant _OrbitRingPainter old) =>
-      progress != old.progress;
+      progress != old.progress || color != old.color;
 }
 
 // ── Ambient Orb ───────────────────────────────────────────────────────────────

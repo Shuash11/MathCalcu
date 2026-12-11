@@ -39,7 +39,10 @@ class SlopeStepItem extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF101018).withValues(alpha: 0.6),
+                      color: context
+                          .watch<ThemeProvider>()
+                          .accentColor
+                          .withValues(alpha: 0.6),
                       letterSpacing: 0.5,
                       height: 1.4,
                     ),
@@ -55,7 +58,10 @@ class SlopeStepItem extends StatelessWidget {
                       color: context.watch<ThemeProvider>().card,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: const Color(0xFF101018).withValues(alpha: 0.2),
+                        color: context
+                            .watch<ThemeProvider>()
+                            .accentColor
+                            .withValues(alpha: 0.2),
                       ),
                     ),
                     child: SingleChildScrollView(
@@ -135,16 +141,21 @@ class _TimelineRail extends StatelessWidget {
             height: 24,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF101018).withValues(alpha: 0.15),
-              border: Border.all(color: const Color(0xFF101018), width: 1.5),
+              color: context.watch<ThemeProvider>().accentColor.withValues(
+                alpha: 0.15,
+              ),
+              border: Border.all(
+                color: context.watch<ThemeProvider>().accentColor,
+                width: 1.5,
+              ),
             ),
             child: Center(
               child: Text(
                 '$number',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF101018),
+                  color: context.watch<ThemeProvider>().accentColor,
                 ),
               ),
             ),
@@ -153,7 +164,9 @@ class _TimelineRail extends StatelessWidget {
             Expanded(
               child: Container(
                 width: 1.5,
-                color: const Color(0xFF101018).withValues(alpha: 0.2),
+                color: context.watch<ThemeProvider>().accentColor.withValues(
+                  alpha: 0.2,
+                ),
                 margin: const EdgeInsets.symmetric(vertical: 3),
               ),
             ),
@@ -177,13 +190,15 @@ class _FinalBox extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF101018).withValues(alpha: 0.18),
-            const Color(0xFF101018).withValues(alpha: 0.08),
+            context.watch<ThemeProvider>().accentColor.withValues(alpha: 0.18),
+            context.watch<ThemeProvider>().accentColor.withValues(alpha: 0.08),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF101018).withValues(alpha: 0.4),
+          color: context.watch<ThemeProvider>().accentColor.withValues(
+            alpha: 0.4,
+          ),
           width: 1.5,
         ),
       ),
@@ -192,18 +207,22 @@ class _FinalBox extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF101018).withValues(alpha: 0.15),
+              color: context.watch<ThemeProvider>().accentColor.withValues(
+                alpha: 0.15,
+              ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF101018).withValues(alpha: 0.35),
+                color: context.watch<ThemeProvider>().accentColor.withValues(
+                  alpha: 0.35,
+                ),
               ),
             ),
             child: Text(
               step.label.toUpperCase(),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF101018),
+                color: context.watch<ThemeProvider>().accentColor,
                 letterSpacing: 1.2,
               ),
             ),

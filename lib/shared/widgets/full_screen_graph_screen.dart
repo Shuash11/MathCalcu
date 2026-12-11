@@ -20,7 +20,9 @@ class FullScreenGraphScreen extends StatelessWidget {
     this.formula,
     this.keyInfo,
     this.formulaWidget,
-    this.accentColor = const Color(0xFF101018),
+    // B016: required — the old #101018 default was near-black in dark mode;
+    // all 7 callers already pass the accentColor token.
+    required this.accentColor,
   });
 
   @override
