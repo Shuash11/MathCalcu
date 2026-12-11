@@ -25,14 +25,17 @@ void main() {
   });
 
   group('NotesScreen (F4)', () {
-    testWidgets('renders title, placeholder copy, and icon', (
+    // B005: the stub ("Coming soon!") became a real notes list; the F4
+    // contract is now title + empty state + create action, still no errors.
+    testWidgets('renders title, empty state, and icon', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(_wrap(const NotesScreen(), ThemeProvider()));
       await tester.pumpAndSettle();
 
       expect(find.text('Notes'), findsOneWidget);
-      expect(find.text('Coming soon!'), findsOneWidget);
+      expect(find.text('No notes yet'), findsOneWidget);
+      expect(find.text('Coming soon!'), findsNothing);
       expect(find.byIcon(Icons.note_alt_rounded), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
