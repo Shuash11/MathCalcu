@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/circles_solver/center_radius_solver.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -15,11 +17,14 @@ class StepTile extends StatelessWidget {
     required this.isLast,
   });
 
-  Color _resolveColor(SolverColors? c) {
+  // B012: step colors resolve from tokens (were fixed #101018 in both
+  // modes — invisible on dark cards).
+  Color _resolveColor(BuildContext context, SolverColors? c) {
+    final theme = context.watch<ThemeProvider>();
     return switch (c) {
-      SolverColors.teal => const Color(0xFF101018),
-      SolverColors.cyan => const Color(0xFF101018),
-      null => const Color(0xFF94A3B8).withValues(alpha: 0.4),
+      SolverColors.teal => theme.textPrimary,
+      SolverColors.cyan => theme.textPrimary,
+      null => theme.textSecondary.withValues(alpha: 0.4),
     };
   }
 
@@ -35,7 +40,7 @@ class StepTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor = _resolveColor(step.color);
+    final accentColor = _resolveColor(context, step.color);
 
     if (step.isFinal) {
       return _FinalBox(
@@ -67,7 +72,10 @@ class StepTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF94A3B8).withValues(alpha: 0.55),
+                      color: context
+                          .watch<ThemeProvider>()
+                          .textSecondary
+                          .withValues(alpha: 0.55),
                       height: 1.4,
                     ),
                   ),
@@ -81,7 +89,7 @@ class StepTile extends StatelessWidget {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF101018),
+                        color: context.watch<ThemeProvider>().textPrimary,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: accentColor.withValues(alpha: 0.15),
@@ -96,7 +104,9 @@ class StepTile extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             color: step.color != null
                                 ? accentColor
-                                : const Color(0xFFE8E8F0)
+                                : context
+                                      .watch<ThemeProvider>()
+                                      .textPrimary
                                       .withValues(alpha: 0.9),
                           ),
                         ),
@@ -247,7 +257,9 @@ class _FinalBox extends StatelessWidget {
             const SizedBox(height: 14),
             Container(
               height: 1,
-              color: const Color(0xFF94A3B8).withValues(alpha: 0.15),
+              color: context.watch<ThemeProvider>().textSecondary.withValues(
+                alpha: 0.15,
+              ),
             ),
             const SizedBox(height: 12),
             ...step.subLines.map(
@@ -260,7 +272,10 @@ class _FinalBox extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFFE8E8F0).withValues(alpha: 0.85),
+                      color: context
+                          .watch<ThemeProvider>()
+                          .textPrimary
+                          .withValues(alpha: 0.85),
                     ),
                     textAlign: TextAlign.center,
                   ),

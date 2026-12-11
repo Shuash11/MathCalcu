@@ -1,3 +1,6 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import 'models/field_def.dart';
 import 'widgets_inputcard/compute_button.dart';
 import 'widgets_inputcard/quick_key_field.dart';
@@ -28,10 +31,13 @@ class InputCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
+          colors: [
+            context.watch<ThemeProvider>().card,
+            context.watch<ThemeProvider>().cardSecondary,
+          ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.2)),
@@ -39,7 +45,7 @@ class InputCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeader(),
+          _buildHeader(context),
           const SizedBox(height: 16),
           _buildFieldsRow(),
           const SizedBox(height: 16),
@@ -49,16 +55,16 @@ class InputCard extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFE8E8F0),
+              color: context.watch<ThemeProvider>().textPrimary,
             ),
           ),
         ),

@@ -1,3 +1,6 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../animations/time_anim.dart';
 import '../models/field_def.dart';
 
@@ -82,20 +85,22 @@ class _LabeledQuickKeyFieldState extends State<LabeledQuickKeyField>
             FilteringTextInputFormatter.allow(RegExp(r'[-0-9./]')),
           ],
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Color(0xFFE8E8F0),
+          style: TextStyle(
+            color: context.watch<ThemeProvider>().textPrimary,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
           decoration: InputDecoration(
             hintText: widget.field.hint,
             hintStyle: TextStyle(
-              color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
+              color: context.watch<ThemeProvider>().textSecondary.withValues(
+                alpha: 0.4,
+              ),
               fontSize: 13,
               fontWeight: FontWeight.normal,
             ),
             filled: true,
-            fillColor: const Color(0xFF101018),
+            fillColor: context.watch<ThemeProvider>().textPrimary,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,

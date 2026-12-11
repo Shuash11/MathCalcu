@@ -1,3 +1,6 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 // lib/Screens/SubScreens/input_section.dart
 import 'centercontroller.dart';
 
@@ -25,7 +28,7 @@ class CenterInputSection extends StatelessWidget {
         _PointCard(
           label: 'Point A  —  Endpoint 1',
           subtitle: '(x1, y1)',
-          color: const Color(0xFF101018),
+          color: context.watch<ThemeProvider>().textPrimary,
           xCtrl: controller.x1Ctrl,
           yCtrl: controller.y1Ctrl,
           xFocus: x1Focus,
@@ -38,7 +41,7 @@ class CenterInputSection extends StatelessWidget {
         _PointCard(
           label: 'Point B  —  Endpoint 2',
           subtitle: '(x2, y2)',
-          color: const Color(0xFF101018),
+          color: context.watch<ThemeProvider>().textPrimary,
           xCtrl: controller.x2Ctrl,
           yCtrl: controller.y2Ctrl,
           xFocus: x2Focus,
@@ -87,10 +90,13 @@ class _PointCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
+          colors: [
+            context.watch<ThemeProvider>().card,
+            context.watch<ThemeProvider>().cardSecondary,
+          ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -274,10 +280,10 @@ class _FieldState extends State<_Field> {
           children: [
             Text(
               widget.label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF94A3B8),
+                color: context.watch<ThemeProvider>().textSecondary,
               ),
             ),
             if (_isFocused) ...[
@@ -295,14 +301,19 @@ class _FieldState extends State<_Field> {
           keyboardType: TextInputType.text,
           textInputAction: widget.textInputAction,
           onEditingComplete: widget.onEditingComplete,
-          style: const TextStyle(color: Color(0xFFE8E8F0), fontSize: 16),
+          style: TextStyle(
+            color: context.watch<ThemeProvider>().textPrimary,
+            fontSize: 16,
+          ),
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
+              color: context.watch<ThemeProvider>().textSecondary.withValues(
+                alpha: 0.4,
+              ),
             ),
             filled: true,
-            fillColor: const Color(0xFF101018),
+            fillColor: context.watch<ThemeProvider>().textPrimary,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
@@ -338,19 +349,23 @@ class _ActionButtons extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: const Color(0xFF101018).withValues(alpha: 0.08),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.08,
+                ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF101018).withValues(alpha: 0.3),
+                  color: context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.3,
+                  ),
                 ),
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'Clear',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF101018),
+                    color: context.watch<ThemeProvider>().textPrimary,
                   ),
                 ),
               ),
@@ -365,25 +380,31 @@ class _ActionButtons extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF101018), Color(0xFF101018)],
+                gradient: LinearGradient(
+                  colors: [
+                    context.watch<ThemeProvider>().textPrimary,
+                    context.watch<ThemeProvider>().textPrimary,
+                  ],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF101018).withValues(alpha: 0.3),
+                    color: context
+                        .watch<ThemeProvider>()
+                        .textPrimary
+                        .withValues(alpha: 0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
                 ],
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'Find Center',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.watch<ThemeProvider>().surface,
                   ),
                 ),
               ),

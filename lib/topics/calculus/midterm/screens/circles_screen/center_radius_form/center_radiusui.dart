@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:calculus_system/topics/calculus/finals/finals_theme.dart';
 import 'package:calculus_system/shared/widgets/solution_steps_modal.dart';
 import 'package:calculus_system/theme/app_design.dart';
@@ -59,7 +61,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: context.watch<ThemeProvider>().surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -125,15 +127,19 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
             child: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF101018).withValues(alpha: 0.1),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.1,
+                ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF101018).withValues(alpha: 0.3),
+                  color: context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.3,
+                  ),
                 ),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: Color(0xFF101018),
+                color: context.watch<ThemeProvider>().textPrimary,
                 size: 18,
               ),
             ),
@@ -142,14 +148,17 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF101018), Color(0xFF101018)],
+              gradient: LinearGradient(
+                colors: [
+                  context.watch<ThemeProvider>().textPrimary,
+                  context.watch<ThemeProvider>().textPrimary,
+                ],
               ),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.blur_circular_rounded,
-              color: Colors.white,
+              color: context.watch<ThemeProvider>().surface,
               size: 24,
             ),
           ),
@@ -157,19 +166,22 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const ResponsiveText(
+              ResponsiveText(
                 'Circle Equations',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFE8E8F0),
+                  color: context.watch<ThemeProvider>().textPrimary,
                 ),
               ),
               ResponsiveText(
                 'Step-by-step solution',
                 style: TextStyle(
                   fontSize: 12,
-                  color: const Color(0xFF94A3B8).withValues(alpha: 0.6),
+                  color: context
+                      .watch<ThemeProvider>()
+                      .textSecondary
+                      .withValues(alpha: 0.6),
                 ),
               ),
             ],
@@ -185,7 +197,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFF101018),
+        color: context.watch<ThemeProvider>().textPrimary,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -199,8 +211,11 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   gradient: active
-                      ? const LinearGradient(
-                          colors: [Color(0xFF101018), Color(0xFF101018)],
+                      ? LinearGradient(
+                          colors: [
+                            context.watch<ThemeProvider>().textPrimary,
+                            context.watch<ThemeProvider>().textPrimary,
+                          ],
                         )
                       : null,
                   borderRadius: BorderRadius.circular(10),
@@ -212,8 +227,11 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: active
-                        ? Colors.white
-                        : const Color(0xFF94A3B8).withValues(alpha: 0.5),
+                        ? context.watch<ThemeProvider>().surface
+                        : context
+                              .watch<ThemeProvider>()
+                              .textSecondary
+                              .withValues(alpha: 0.5),
                   ),
                 ),
               ),
@@ -229,7 +247,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
       return InputCard(
         title: 'Enter Center & Radius',
         formula: r'(x - h)^2 + (y - k)^2 = r^2',
-        color: const Color(0xFF101018),
+        color: context.watch<ThemeProvider>().textPrimary,
         fields: [
           FieldDef(ctrl: _controller.hCtrl, label: 'h', hint: 'x of center'),
           FieldDef(ctrl: _controller.kCtrl, label: 'k', hint: 'y of center'),
@@ -241,7 +259,7 @@ class _FindingCenterRadiusScreenState extends State<FindingCenterRadiusScreen> {
     }
     return EquationInputCard(
       ctrl: _controller.equationCtrl,
-      color: const Color(0xFF101018),
+      color: context.watch<ThemeProvider>().textPrimary,
       buttonLabel: 'Find Center-Radius Form',
       onTap: _handleCompute,
     );

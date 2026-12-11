@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 // lib/Screens/SubScreens/steps_section.dart
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,9 +19,11 @@ class CenterStepsSection extends StatelessWidget {
 
   const CenterStepsSection({super.key, required this.steps, this.stepsLatex});
 
-  static const TextStyle _bodyStyle = TextStyle(
+  // B012: was a static const with a hardcoded light-on-dark color; now
+  // resolved from tokens at build time.
+  static TextStyle _bodyStyle(BuildContext context) => TextStyle(
     fontSize: 13,
-    color: Color(0xFFE8E8F0),
+    color: context.watch<ThemeProvider>().textPrimary,
     height: 1.5,
   );
 
@@ -32,10 +36,14 @@ class CenterStepsSection extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF101018).withValues(alpha: 0.07),
+        color: context.watch<ThemeProvider>().textPrimary.withValues(
+          alpha: 0.07,
+        ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF101018).withValues(alpha: 0.25),
+          color: context.watch<ThemeProvider>().textPrimary.withValues(
+            alpha: 0.25,
+          ),
         ),
       ),
       child: Column(
@@ -45,7 +53,9 @@ class CenterStepsSection extends StatelessWidget {
             children: [
               Icon(
                 Icons.list_alt_rounded,
-                color: const Color(0xFF101018).withValues(alpha: 0.8),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.8,
+                ),
                 size: 18,
               ),
               const SizedBox(width: 8),
@@ -54,7 +64,9 @@ class CenterStepsSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF101018).withValues(alpha: 0.8),
+                  color: context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.8,
+                  ),
                   letterSpacing: 1.4,
                 ),
               ),
@@ -62,9 +74,9 @@ class CenterStepsSection extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           if (latex != null && latex.isNotEmpty)
-            ...latex.map(_latexLine)
+            ...latex.map((l) => _latexLine(context, l))
           else
-            ...steps!.split('\n').map(_plainLine),
+            ...steps!.split('\n').map((l) => _plainLine(context, l)),
         ],
       ),
     );
@@ -72,7 +84,7 @@ class CenterStepsSection extends StatelessWidget {
 
   /// One math line via [SelectableMath.tex] with horizontal safety and an
   /// explicit readable fallback (a plain text line -- never a red error box).
-  Widget _latexLine(String line) {
+  Widget _latexLine(BuildContext context, String line) {
     if (line.trim().isEmpty) return const SizedBox(height: 12);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -80,17 +92,22 @@ class CenterStepsSection extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: SelectableMath.tex(
           line,
-          textStyle: _bodyStyle,
-          onErrorFallback: (error) =>
-              Text(line, style: _bodyStyle.copyWith(fontFamily: 'monospace')),
+          textStyle: _bodyStyle(context),
+          onErrorFallback: (error) => Text(
+            line,
+            style: _bodyStyle(context).copyWith(fontFamily: 'monospace'),
+          ),
         ),
       ),
     );
   }
 
   /// Legacy plain-text path: one monospace [Text] per line.
-  Widget _plainLine(String line) => Padding(
+  Widget _plainLine(BuildContext context, String line) => Padding(
     padding: const EdgeInsets.only(bottom: 6),
-    child: Text(line, style: _bodyStyle.copyWith(fontFamily: 'monospace')),
+    child: Text(
+      line,
+      style: _bodyStyle(context).copyWith(fontFamily: 'monospace'),
+    ),
   );
 }

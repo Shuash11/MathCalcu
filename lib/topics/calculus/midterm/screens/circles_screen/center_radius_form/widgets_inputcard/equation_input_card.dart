@@ -1,3 +1,6 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -108,10 +111,13 @@ class _EquationInputCardState extends State<EquationInputCard> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
+          colors: [
+            context.watch<ThemeProvider>().card,
+            context.watch<ThemeProvider>().cardSecondary,
+          ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: widget.color.withValues(alpha: 0.2)),
@@ -122,13 +128,13 @@ class _EquationInputCardState extends State<EquationInputCard> {
           // Header
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Enter General Equation',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFE8E8F0),
+                    color: context.watch<ThemeProvider>().textPrimary,
                   ),
                 ),
               ),
@@ -181,20 +187,22 @@ class _EquationInputCardState extends State<EquationInputCard> {
             key: _textFieldKey,
             controller: widget.ctrl,
             focusNode: _focusNode,
-            style: const TextStyle(
-              color: Color(0xFFE8E8F0),
+            style: TextStyle(
+              color: context.watch<ThemeProvider>().textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
             decoration: InputDecoration(
               hintText: 'e.g. x² + y² - 6x - 8y + 9 = 0',
               hintStyle: TextStyle(
-                color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
+                color: context.watch<ThemeProvider>().textSecondary.withValues(
+                  alpha: 0.4,
+                ),
                 fontSize: 13,
                 fontWeight: FontWeight.normal,
               ),
               filled: true,
-              fillColor: const Color(0xFF101018),
+              fillColor: context.watch<ThemeProvider>().textPrimary,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
@@ -219,7 +227,10 @@ class _EquationInputCardState extends State<EquationInputCard> {
               padding: const EdgeInsets.symmetric(vertical: 14),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [widget.color, const Color(0xFF101018)],
+                  colors: [
+                    widget.color,
+                    context.watch<ThemeProvider>().textPrimary,
+                  ],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
@@ -233,10 +244,10 @@ class _EquationInputCardState extends State<EquationInputCard> {
               child: Center(
                 child: Text(
                   widget.buttonLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: context.watch<ThemeProvider>().surface,
                   ),
                 ),
               ),

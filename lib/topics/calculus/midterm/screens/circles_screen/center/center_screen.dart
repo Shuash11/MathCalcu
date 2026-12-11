@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 // lib/Screens/center_screen.dart
 // Thin shell — owns the controller lifecycle, renders sub-screens.
 
@@ -62,7 +64,7 @@ class _FindingCenterScreenState extends State<FindingCenterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: context.watch<ThemeProvider>().surface,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),

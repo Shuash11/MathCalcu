@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 // lib/Screens/SubScreens/result_section.dart
 
 import 'package:calculus_system/topics/calculus/midterm/solvers/circles_solver/center_solver.dart';
@@ -23,24 +25,26 @@ class CenterResultSection extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF101018).withValues(alpha: 0.2),
-            const Color(0xFF101018).withValues(alpha: 0.1),
+            context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.2),
+            context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF101018).withValues(alpha: 0.3),
+          color: context.watch<ThemeProvider>().textPrimary.withValues(
+            alpha: 0.3,
+          ),
           width: 1.5,
         ),
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'CENTER',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF94A3B8),
+              color: context.watch<ThemeProvider>().textSecondary,
               letterSpacing: 1.5,
             ),
           ),
@@ -49,10 +53,10 @@ class CenterResultSection extends StatelessWidget {
           // Exact form: C ( 7/2 , 5 )
           Text(
             'C ( ${result!.hExact}, ${result!.kExact} )',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 32,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF101018),
+              color: context.watch<ThemeProvider>().textPrimary,
             ),
           ),
 
@@ -63,7 +67,9 @@ class CenterResultSection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFF101018).withValues(alpha: 0.1),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.1,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -72,25 +78,27 @@ class CenterResultSection extends StatelessWidget {
                   if (showHApprox) ...[
                     Text(
                       'h ?ˆ ${result!.hApprox}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF94A3B8),
+                        color: context.watch<ThemeProvider>().textSecondary,
                       ),
                     ),
                     if (showKApprox)
-                      const Text(
+                      Text(
                         '    ',
-                        style: TextStyle(color: Color(0xFF94A3B8)),
+                        style: TextStyle(
+                          color: context.watch<ThemeProvider>().textSecondary,
+                        ),
                       ),
                   ],
                   if (showKApprox)
                     Text(
                       'k ?ˆ ${result!.kApprox}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF94A3B8),
+                        color: context.watch<ThemeProvider>().textSecondary,
                       ),
                     ),
                 ],
@@ -103,7 +111,9 @@ class CenterResultSection extends StatelessWidget {
               'h = ${result!.hExact}     k = ${result!.kExact}',
               style: TextStyle(
                 fontSize: 14,
-                color: const Color(0xFF94A3B8).withValues(alpha: 0.7),
+                color: context.watch<ThemeProvider>().textSecondary.withValues(
+                  alpha: 0.7,
+                ),
               ),
             ),
         ],

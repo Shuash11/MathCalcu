@@ -3,6 +3,8 @@
 // ThemeProvider-derived FinalsTheme accessors).
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:calculus_system/topics/calculus/finals/screens/slope_using_derivatives_screen/slope_solver_screen.dart';
+import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/center/center_screen.dart';
+import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/radius/radiusui.dart';
 import 'package:calculus_system/topics/calculus/midterm/screens/pointslope_screen/pointslopescreen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +41,28 @@ void main() {
       await tester.pumpWidget(_wrap(const SlopeSolverScreen(), dark: dark));
       await tester.pumpAndSettle();
       expect(find.byType(SlopeSolverScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    // B012: circles screens were dark-slate in both modes; they must now
+    // render from tokens without exception in light and dark.
+    testWidgets('circles center screen renders in $mode mode', (tester) async {
+      tester.view.physicalSize = const Size(800, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_wrap(const FindingCenterScreen(), dark: dark));
+      await tester.pump();
+      expect(find.byType(FindingCenterScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('circles radius screen renders in $mode mode', (tester) async {
+      tester.view.physicalSize = const Size(800, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_wrap(const FindingRadiusScreen(), dark: dark));
+      await tester.pump();
+      expect(find.byType(FindingRadiusScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:calculus_system/topics/calculus/finals/finals_theme.dart';
 import 'package:calculus_system/shared/widgets/solution_steps_modal.dart';
 import 'package:calculus_system/theme/app_design.dart';
@@ -63,7 +65,7 @@ class _FindingRadiusScreenState extends State<FindingRadiusScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: context.watch<ThemeProvider>().surface,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -78,7 +80,7 @@ class _FindingRadiusScreenState extends State<FindingRadiusScreen> {
               // Point on circle (x, y)
               RadiusInputCard(
                 label: 'Point on the Circle',
-                color: const Color(0xFF101018),
+                color: context.watch<ThemeProvider>().textPrimary,
                 icon: Icons.circle_outlined,
                 leftController: _ctrl.xCtrl,
                 leftLabel: 'x',
@@ -98,7 +100,7 @@ class _FindingRadiusScreenState extends State<FindingRadiusScreen> {
               // Center (h, k)
               RadiusInputCard(
                 label: 'Center of the Circle',
-                color: const Color(0xFF101018),
+                color: context.watch<ThemeProvider>().textPrimary,
                 icon: Icons.adjust_rounded,
                 leftController: _ctrl.hCtrl,
                 leftLabel: 'h',

@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/circles_solver/center_radius_solver.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,7 +20,9 @@ class SolutionSteps extends StatelessWidget {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFFE8E8F0).withValues(alpha: 0.9),
+            color: context.watch<ThemeProvider>().textPrimary.withValues(
+              alpha: 0.9,
+            ),
             letterSpacing: 0.5,
           ),
         ),

@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RadiusHeader extends StatelessWidget {
@@ -12,15 +14,19 @@ class RadiusHeader extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFF101018).withValues(alpha: 0.1),
+              color: context.watch<ThemeProvider>().textPrimary.withValues(
+                alpha: 0.1,
+              ),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF101018).withValues(alpha: 0.3),
+                color: context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.3,
+                ),
               ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: Color(0xFF101018),
+              color: context.watch<ThemeProvider>().textPrimary,
               size: 18,
             ),
           ),
@@ -29,19 +35,22 @@ class RadiusHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF101018), Color(0xFF101018)],
+            gradient: LinearGradient(
+              colors: [
+                context.watch<ThemeProvider>().textPrimary,
+                context.watch<ThemeProvider>().textPrimary,
+              ],
             ),
             borderRadius: BorderRadius.circular(16),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.radio_button_unchecked,
-            color: Colors.white,
+            color: context.watch<ThemeProvider>().surface,
             size: 26,
           ),
         ),
         const SizedBox(width: 14),
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -50,13 +59,16 @@ class RadiusHeader extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFE8E8F0),
+                  color: context.watch<ThemeProvider>().textPrimary,
                 ),
               ),
               SizedBox(height: 2),
               Text(
                 'Distance formula method',
-                style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: context.watch<ThemeProvider>().textSecondary,
+                ),
               ),
             ],
           ),

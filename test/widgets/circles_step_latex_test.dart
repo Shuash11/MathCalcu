@@ -13,14 +13,21 @@ import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/c
 import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/radius/radius_steps.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/circles_solver/center_solver.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/circles_solver/radius_solver.dart';
+import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
+  // B012: step panels now resolve colors from ThemeProvider tokens
+  // (like every other solver screen), so the harness provides one.
   await tester.pumpWidget(
-    MaterialApp(
-      home: Scaffold(body: SingleChildScrollView(child: child)),
+    ChangeNotifierProvider.value(
+      value: ThemeProvider(),
+      child: MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: child)),
+      ),
     ),
   );
   await tester.pump();

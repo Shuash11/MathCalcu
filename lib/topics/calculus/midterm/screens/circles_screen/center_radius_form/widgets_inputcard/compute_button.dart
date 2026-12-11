@@ -1,4 +1,6 @@
+import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class GradientComputeButton extends StatelessWidget {
   final String label;
@@ -20,7 +22,9 @@ class GradientComputeButton extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [color, const Color(0xFF101018)]),
+          gradient: LinearGradient(
+            colors: [color, context.watch<ThemeProvider>().textPrimary],
+          ),
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
@@ -33,10 +37,12 @@ class GradientComputeButton extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: const TextStyle(
+            // B012: surface token contrasts the accent/textPrimary gradient
+            // in both modes (was fixed white).
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: context.watch<ThemeProvider>().surface,
             ),
           ),
         ),

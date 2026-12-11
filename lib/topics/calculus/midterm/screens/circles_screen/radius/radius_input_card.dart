@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -73,17 +75,21 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: const Color(0xFF101018).withValues(alpha: 0.15),
+          color: context.watch<ThemeProvider>().textPrimary.withValues(
+            alpha: 0.15,
+          ),
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-            color: const Color(0xFF101018).withValues(alpha: 0.35),
+            color: context.watch<ThemeProvider>().textPrimary.withValues(
+              alpha: 0.35,
+            ),
             width: 1,
           ),
         ),
         child: Text(
           char,
-          style: const TextStyle(
-            color: Color(0xFF101018),
+          style: TextStyle(
+            color: context.watch<ThemeProvider>().textPrimary,
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),
@@ -101,10 +107,10 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
           children: [
             Text(
               widget.label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF94A3B8),
+                color: context.watch<ThemeProvider>().textSecondary,
               ),
             ),
             if (_isFocused) ...[
@@ -128,22 +134,27 @@ class _RadiusInputFieldState extends State<RadiusInputField> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'[-0-9./]')),
           ],
-          style: const TextStyle(color: Color(0xFFE8E8F0), fontSize: 16),
+          style: TextStyle(
+            color: context.watch<ThemeProvider>().textPrimary,
+            fontSize: 16,
+          ),
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: const Color(0xFF94A3B8).withValues(alpha: 0.4),
+              color: context.watch<ThemeProvider>().textSecondary.withValues(
+                alpha: 0.4,
+              ),
             ),
             filled: true,
-            fillColor: const Color(0xFF101018),
+            fillColor: context.watch<ThemeProvider>().textPrimary,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: Color(0xFF101018),
+              borderSide: BorderSide(
+                color: context.watch<ThemeProvider>().textPrimary,
                 width: 1.5,
               ),
             ),
@@ -202,10 +213,13 @@ class RadiusInputCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
+          colors: [
+            context.watch<ThemeProvider>().card,
+            context.watch<ThemeProvider>().cardSecondary,
+          ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.25)),

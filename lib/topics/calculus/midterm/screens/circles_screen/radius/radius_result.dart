@@ -1,3 +1,5 @@
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RadiusResultCard extends StatelessWidget {
@@ -14,24 +16,26 @@ class RadiusResultCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF101018).withValues(alpha: 0.2),
-            const Color(0xFF101018).withValues(alpha: 0.1),
+            context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.2),
+            context.watch<ThemeProvider>().textPrimary.withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF101018).withValues(alpha: 0.3),
+          color: context.watch<ThemeProvider>().textPrimary.withValues(
+            alpha: 0.3,
+          ),
           width: 1.5,
         ),
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'RADIUS',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF94A3B8),
+              color: context.watch<ThemeProvider>().textSecondary,
               letterSpacing: 1.5,
             ),
           ),
@@ -43,15 +47,18 @@ class RadiusResultCard extends StatelessWidget {
                 'r = ',
                 style: TextStyle(
                   fontSize: 20,
-                  color: const Color(0xFF94A3B8).withValues(alpha: 0.8),
+                  color: context
+                      .watch<ThemeProvider>()
+                      .textSecondary
+                      .withValues(alpha: 0.8),
                 ),
               ),
               Text(
                 formattedRadius,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF101018),
+                  color: context.watch<ThemeProvider>().textPrimary,
                 ),
               ),
             ],
