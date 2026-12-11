@@ -81,6 +81,10 @@ class _LimitsInfinityScreenState extends State<LimitsInfinityScreen> {
     // Small delay for UI feel
     await Future.delayed(const Duration(milliseconds: 400));
 
+    // Rescan iter20: user may navigate away during the artificial delay;
+    // setState after dispose would crash.
+    if (!mounted) return;
+
     try {
       double approachVal;
       final clean = approachText.trim().toLowerCase();

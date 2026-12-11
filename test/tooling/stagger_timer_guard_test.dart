@@ -34,4 +34,32 @@ void main() {
           '(finals_picker idiom); Future.delayed leaks past dispose: $offenders',
     );
   });
+
+  // Rescan iter20: an awaited artificial delay in a screen's solve path must
+  // be followed by a mounted guard before setState/controller reads —
+  // otherwise navigating away mid-delay crashes (derivatives/limits bugs).
+  test('awaited delays in topic screens are followed by a mounted guard', () {
+    final offenders = <String>[];
+    final files = Directory('lib/topics')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'));
+    for (final file in files) {
+      final lines = file.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        if (!lines[i].contains('await Future.delayed')) continue;
+        final window = lines.skip(i + 1).take(5).join('\n');
+        if (!window.contains('mounted')) {
+          offenders.add('${file.path}:${i + 1}');
+        }
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason:
+          'await Future.delayed in screens must be followed by an '
+          'if (!mounted) return; guard before setState: $offenders',
+    );
+  });
 }

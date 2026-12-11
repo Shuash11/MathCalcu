@@ -62,7 +62,7 @@ class RadiusHeader extends StatelessWidget {
                   color: context.watch<ThemeProvider>().textPrimary,
                 ),
               ),
-              SizedBox(height: 2),
+              const SizedBox(height: 2),
               Text(
                 'Distance formula method',
                 style: TextStyle(

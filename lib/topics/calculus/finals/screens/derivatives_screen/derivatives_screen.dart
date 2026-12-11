@@ -68,6 +68,10 @@ class _DerivativeScreenState extends State<DerivativeScreen> {
 
     await Future.delayed(const Duration(milliseconds: 400));
 
+    // Rescan iter20: user may navigate away during the artificial delay;
+    // setState/controller reads after dispose would crash.
+    if (!mounted) return;
+
     try {
       final inputExpr = _exprController.text.trim();
 
