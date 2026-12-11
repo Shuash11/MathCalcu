@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculus_system/core/curriculum_registry.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:calculus_system/shared/widgets/accessible_back_button.dart';
@@ -22,6 +24,8 @@ class _ModmatPickerScreenState extends State<ModmatPickerScreen>
   late final List<AnimationController> _controllers;
   late final List<Animation<double>> _fadeAnims;
   late final List<Animation<Offset>> _slideAnims;
+
+  late final List<Timer> _staggerTimers;
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
   String _query = '';
@@ -56,15 +60,18 @@ class _ModmatPickerScreenState extends State<ModmatPickerScreen>
         )
         .toList();
 
-    for (int i = 0; i < _controllers.length; i++) {
-      Future.delayed(Duration(milliseconds: 120 + i * 100), () {
+    _staggerTimers = List.generate(_controllers.length, (i) {
+      return Timer(Duration(milliseconds: 120 + i * 100), () {
         if (mounted) _controllers[i].forward();
       });
-    }
+    });
   }
 
   @override
   void dispose() {
+    for (final t in _staggerTimers) {
+      t.cancel();
+    }
     _searchController.dispose();
     _searchFocusNode.dispose();
     for (final c in _controllers) {

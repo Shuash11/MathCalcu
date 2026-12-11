@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculus_system/core/module_registry.dart';
 import 'package:calculus_system/shared/widgets/curriculum_result_card.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
@@ -23,6 +25,8 @@ class _ModmatFoundationsScreenState extends State<ModmatFoundationsScreen>
   late final List<AnimationController> _controllers;
   late final List<Animation<double>> _fadeAnims;
   late final List<Animation<Offset>> _slideAnims;
+
+  late final List<Timer> _staggerTimers;
 
   final List<ModuleEntry> _modules = ModmatModuleRegistry.foundationsModules;
 
@@ -51,15 +55,18 @@ class _ModmatFoundationsScreenState extends State<ModmatFoundationsScreen>
         )
         .toList();
 
-    for (int i = 0; i < _controllers.length; i++) {
-      Future.delayed(Duration(milliseconds: 120 + i * 80), () {
+    _staggerTimers = List.generate(_controllers.length, (i) {
+      return Timer(Duration(milliseconds: 120 + i * 80), () {
         if (mounted) _controllers[i].forward();
       });
-    }
+    });
   }
 
   @override
   void dispose() {
+    for (final t in _staggerTimers) {
+      t.cancel();
+    }
     for (final c in _controllers) {
       c.dispose();
     }

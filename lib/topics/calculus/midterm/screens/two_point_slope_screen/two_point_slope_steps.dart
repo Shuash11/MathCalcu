@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculus_system/topics/calculus/finals/finals_theme.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/two_point_slope_solver/two_point_slope_solver.dart';
 import 'package:calculus_system/shared/widgets/solution_step_card.dart';
@@ -27,6 +29,8 @@ class _TwoPointSlopeStepsState extends State<TwoPointSlopeSteps>
   late final List<Animation<double>> _fadeAnims;
   late final List<Animation<Offset>> _slideAnims;
 
+  late final List<Timer> _staggerTimers;
+
   @override
   void initState() {
     super.initState();
@@ -54,15 +58,18 @@ class _TwoPointSlopeStepsState extends State<TwoPointSlopeSteps>
         )
         .toList();
 
-    for (int i = 0; i < count; i++) {
-      Future.delayed(Duration(milliseconds: 80 * i), () {
+    _staggerTimers = List.generate(_controllers.length, (i) {
+      return Timer(Duration(milliseconds: 80 * i), () {
         if (mounted) _controllers[i].forward();
       });
-    }
+    });
   }
 
   @override
   void dispose() {
+    for (final t in _staggerTimers) {
+      t.cancel();
+    }
     for (final c in _controllers) {
       c.dispose();
     }

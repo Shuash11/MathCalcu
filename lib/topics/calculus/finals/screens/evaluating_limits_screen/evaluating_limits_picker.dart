@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculus_system/topics/calculus/finals/cards/evaluating_limits/substitution_card.dart';
 import 'package:calculus_system/topics/calculus/finals/cards/evaluating_limits/conjugate_card.dart';
 import 'package:calculus_system/topics/calculus/finals/cards/evaluating_limits/factoring_card.dart';
@@ -19,6 +21,8 @@ class _EvaluatingLimitsPickerState extends State<EvaluatingLimitsPicker>
   late final List<AnimationController> _controllers;
   late final List<Animation<double>> _fadeAnims;
   late final List<Animation<Offset>> _slideAnims;
+
+  late final List<Timer> _staggerTimers;
 
   final List<Widget> _topicCards = [
     const SubstitutionCard(),
@@ -52,15 +56,18 @@ class _EvaluatingLimitsPickerState extends State<EvaluatingLimitsPicker>
         )
         .toList();
 
-    for (int i = 0; i < _controllers.length; i++) {
-      Future.delayed(Duration(milliseconds: 100 + i * 100), () {
+    _staggerTimers = List.generate(_controllers.length, (i) {
+      return Timer(Duration(milliseconds: 100 + i * 100), () {
         if (mounted) _controllers[i].forward();
       });
-    }
+    });
   }
 
   @override
   void dispose() {
+    for (final t in _staggerTimers) {
+      t.cancel();
+    }
     for (final c in _controllers) {
       c.dispose();
     }
