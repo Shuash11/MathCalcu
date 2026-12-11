@@ -484,17 +484,21 @@ class _SlopeScreenState extends State<SlopeScreen> {
   Widget _errorBanner(String message) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: const Color(0xFFFF6B6B).withValues(alpha: 0.08),
+      color: context.watch<ThemeProvider>().errorColor.withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(14),
       border: Border.all(
-        color: const Color(0xFFFF6B6B).withValues(alpha: 0.25),
+        color: context.watch<ThemeProvider>().errorColor.withValues(
+          alpha: 0.25,
+        ),
       ),
     ),
     child: Row(
       children: [
         Icon(
           Icons.error_rounded,
-          color: const Color(0xFFFF6B6B).withValues(alpha: 0.8),
+          color: context.watch<ThemeProvider>().errorColor.withValues(
+            alpha: 0.8,
+          ),
           size: 20,
         ),
         const SizedBox(width: 12),
@@ -502,7 +506,9 @@ class _SlopeScreenState extends State<SlopeScreen> {
           child: Text(
             message,
             style: TextStyle(
-              color: const Color(0xFFFF6B6B).withValues(alpha: 0.9),
+              color: context.watch<ThemeProvider>().errorColor.withValues(
+                alpha: 0.9,
+              ),
               fontSize: 14,
               height: 1.4,
             ),

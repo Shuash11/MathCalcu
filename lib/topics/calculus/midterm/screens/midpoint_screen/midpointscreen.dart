@@ -392,7 +392,7 @@ class _MidpointScreenState extends State<MidpointScreen> {
             fontSize: 11,
             fontWeight: error != null ? FontWeight.w600 : FontWeight.w400,
             color: error != null
-                ? const Color(0xFFFF6B6B)
+                ? context.watch<ThemeProvider>().errorColor
                 : context.watch<ThemeProvider>().textPrimary.withValues(
                     alpha: 0.4,
                   ),
@@ -852,19 +852,32 @@ class _MidpointScreenState extends State<MidpointScreen> {
                 if (_hasError)
                   Container(
                     padding: const EdgeInsets.all(16.0),
-                    decoration: const BoxDecoration(color: Color(0xFFFF6B6B)),
+                    decoration: BoxDecoration(
+                      color: context
+                          .watch<ThemeProvider>()
+                          .errorColor
+                          .withValues(alpha: 0.12),
+                      border: Border.all(
+                        color: context
+                            .watch<ThemeProvider>()
+                            .errorColor
+                            .withValues(alpha: 0.3),
+                      ),
+                    ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.error_outline_rounded,
-                          color: Color(0xFFFF6B6B),
+                          color: context.watch<ThemeProvider>().errorColor,
                           size: 18,
                         ),
                         const SizedBox(width: 14.0),
                         Expanded(
                           child: ResponsiveText(
                             _errorMsg,
-                            style: const TextStyle(color: Color(0xFFFF6B6B)),
+                            style: TextStyle(
+                              color: context.watch<ThemeProvider>().errorColor,
+                            ),
                           ),
                         ),
                       ],

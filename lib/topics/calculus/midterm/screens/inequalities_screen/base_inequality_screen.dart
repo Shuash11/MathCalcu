@@ -406,12 +406,19 @@ class _BaseInequalityScreenState extends State<BaseInequalityScreen> {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFF2A1010),
+          border: Border.all(
+            color: context.watch<ThemeProvider>().errorColor.withValues(
+              alpha: 0.3,
+            ),
+          ),
+          color: context.watch<ThemeProvider>().errorColor.withValues(
+            alpha: 0.12,
+          ),
           borderRadius: BorderRadius.circular(12),
         ),
         child: ResponsiveText(
           _result!.errorMessage ?? 'Unknown error',
-          style: const TextStyle(color: Color(0xFFFF6B6B)),
+          style: TextStyle(color: context.watch<ThemeProvider>().errorColor),
         ),
       );
     }

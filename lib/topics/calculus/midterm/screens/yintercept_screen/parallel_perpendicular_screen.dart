@@ -494,11 +494,16 @@ class _CoordField extends StatelessWidget {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Colors.redAccent),
+          borderSide: BorderSide(
+            color: context.watch<ThemeProvider>().errorColor,
+          ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+          borderSide: BorderSide(
+            color: context.watch<ThemeProvider>().errorColor,
+            width: 1.5,
+          ),
         ),
       ),
     );

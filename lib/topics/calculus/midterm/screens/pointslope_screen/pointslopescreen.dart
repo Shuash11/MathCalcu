@@ -197,15 +197,18 @@ class _PointSlopeScreenState extends State<PointSlopeScreen>
                           // Error message
                           ValueListenableBuilder<String?>(
                             valueListenable: _errorNotifier,
-                            builder: (_, err, __) => err == null
+                            builder: (ctx, err, __) => err == null
                                 ? const SizedBox.shrink()
                                 : Padding(
                                     padding: const EdgeInsets.only(bottom: 8),
                                     child: Text(
                                       err,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13,
-                                        color: Color(0xFFFF6B6B),
+                                        color: Provider.of<ThemeProvider>(
+                                          ctx,
+                                          listen: false,
+                                        ).errorColor,
                                         height: 1.3,
                                       ),
                                     ),

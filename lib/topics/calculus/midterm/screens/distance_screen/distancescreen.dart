@@ -256,7 +256,7 @@ class _DistancescreenState extends State<Distancescreen>
             fontSize: 11,
             fontWeight: error != null ? FontWeight.w600 : FontWeight.w400,
             color: error != null
-                ? const Color(0xFFFF6B6B)
+                ? context.watch<ThemeProvider>().errorColor
                 : context.watch<ThemeProvider>().textPrimary.withValues(
                     alpha: 0.4,
                   ),
@@ -641,25 +641,31 @@ class _DistancescreenState extends State<Distancescreen>
                   Container(
                     padding: const EdgeInsets.all(16.0),
                     decoration: BoxDecoration(
-                      color: context.watch<ThemeProvider>().isLight
-                          ? const Color(0xFFFFEAEA)
-                          : const Color(0xFF2A1010),
+                      color: context
+                          .watch<ThemeProvider>()
+                          .errorColor
+                          .withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0x4DFF6B6B)),
+                      border: Border.all(
+                        color: context
+                            .watch<ThemeProvider>()
+                            .errorColor
+                            .withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.error_outline_rounded,
-                          color: Color(0xFFFF6B6B),
+                          color: context.watch<ThemeProvider>().errorColor,
                           size: 18,
                         ),
                         const SizedBox(width: 14.0),
                         Expanded(
                           child: ResponsiveText(
                             _errorMsg,
-                            style: const TextStyle(
-                              color: Color(0xFFFF6B6B),
+                            style: TextStyle(
+                              color: context.watch<ThemeProvider>().errorColor,
                               fontSize: 14,
                             ),
                           ),

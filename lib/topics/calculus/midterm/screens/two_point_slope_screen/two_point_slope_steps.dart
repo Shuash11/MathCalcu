@@ -170,7 +170,9 @@ class _CombinedMathBlock extends StatelessWidget {
       decoration: BoxDecoration(
         color: FinalsTheme.cardSecondary(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: FinalsTheme.primary.withValues(alpha: 0.1)),
+        border: Border.all(
+          color: FinalsTheme.primaryFor(context).withValues(alpha: 0.1),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

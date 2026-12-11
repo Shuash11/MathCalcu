@@ -302,7 +302,7 @@ class _CasePanel extends StatelessWidget {
         color: FinalsTheme.cardSecondary(context),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: FinalsTheme.primary.withValues(alpha: 0.15),
+          color: FinalsTheme.primaryFor(context).withValues(alpha: 0.15),
           width: 1,
         ),
       ),
@@ -313,7 +313,7 @@ class _CasePanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
             decoration: BoxDecoration(
-              color: FinalsTheme.primary.withValues(alpha: 0.12),
+              color: FinalsTheme.primaryFor(context).withValues(alpha: 0.12),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(10),
                 topRight: Radius.circular(10),
