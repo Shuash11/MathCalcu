@@ -50,22 +50,21 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 ? 3.0
                 : 4.0;
 
-            // Dynamic button height calculation
-            const double verticalPadding = 16.0; // 8 top + 8 bottom
+            // Budget: outer column spacers (8 top/mid/bottom) come off the
+            // top; the button grid flexes (Expanded rows below) so short
+            // bodies (app-shell nav, landscape) can never overflow — the
+            // previous fixed-height grid with a 44px min clamp overflowed
+            // by 32px at shell-body heights (rescan iter21).
+            const double spacersTotal = 24.0; // 8 top + 8 mid + 8 bottom
             final double spacingTotal = 7 * buttonSpacing;
             final double availableForContent =
-                constraints.maxHeight - verticalPadding - spacingTotal;
+                constraints.maxHeight - spacersTotal - spacingTotal;
 
             // Display takes ~22%, clamped 50-160px (lower min for tiny test screens)
             final double displayHeight = (availableForContent * 0.22).clamp(
               50.0,
               160.0,
             );
-
-            // Button grid gets the rest
-            final double buttonGridHeight = availableForContent - displayHeight;
-            final double buttonHeight = ((buttonGridHeight - spacingTotal) / 8)
-                .clamp(44.0, 64.0);
 
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -162,65 +161,73 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  // Button grid - use explicit height
-                  SizedBox(
-                    height: buttonGridHeight,
+                  // Button grid flexes to the remaining height (never
+                  // overflows on short screens; rows size to available).
+                  Expanded(
                     child: Column(
                       children: [
-                        _buildButtonRow(
-                          ['C', '(', ')', '⌫'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['C', '(', ')', '⌫'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['7', '8', '9', '\u00D7'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['7', '8', '9', '\u00D7'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['4', '5', '6', '\u2212'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['4', '5', '6', '\u2212'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['1', '2', '3', '\u221B'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['1', '2', '3', '\u221B'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['0', '.', 'Ans', '+'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['0', '.', 'Ans', '+'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['sin', 'cos', 'tan', '^'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['sin', 'cos', 'tan', '^'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['log', 'ln', '\u221A', '='],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['log', 'ln', '\u221A', '='],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                         SizedBox(height: buttonSpacing),
-                        _buildButtonRow(
-                          ['\u03C0', 'e', '%', '!'],
-                          theme,
-                          buttonSpacing,
-                          buttonHeight,
+                        Expanded(
+                          child: _buildButtonRow(
+                            ['\u03C0', 'e', '%', '!'],
+                            theme,
+                            buttonSpacing,
+                          ),
                         ),
                       ],
                     ),
@@ -239,20 +246,16 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     List<String> buttons,
     ThemeProvider theme,
     double spacing,
-    double buttonHeight,
   ) {
-    return SizedBox(
-      height: buttonHeight,
-      child: Row(
-        children: buttons.map((btn) {
-          return Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: spacing / 2),
-              child: _buildButton(btn, theme),
-            ),
-          );
-        }).toList(),
-      ),
+    return Row(
+      children: buttons.map((btn) {
+        return Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacing / 2),
+            child: _buildButton(btn, theme),
+          ),
+        );
+      }).toList(),
     );
   }
 
