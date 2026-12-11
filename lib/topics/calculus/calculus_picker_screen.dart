@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:calculus_system/core/curriculum_registry.dart';
 import 'package:calculus_system/shared/widgets/curriculum_result_card.dart';
@@ -19,6 +21,13 @@ class _CalculusPickerScreenState extends State<CalculusPickerScreen>
   late final List<AnimationController> _controllers;
   late final List<Animation<double>> _fadeAnims;
   late final List<Animation<Offset>> _slideAnims;
+
+  /// Staggered card-entry timers. Kept as cancelable Timers (not
+  /// Future.delayed) so they are canceled in dispose — same idiom as
+  /// finals_picker_screen.dart. A timer that outlives the screen
+  /// mid-stagger leaks and trips the widget-test pending-timer invariant.
+  late final List<Timer> _staggerTimers;
+
   final _searchController = TextEditingController();
   final _searchFocusNode = FocusNode();
   String _query = '';
@@ -48,15 +57,18 @@ class _CalculusPickerScreenState extends State<CalculusPickerScreen>
         )
         .toList();
 
-    for (int i = 0; i < _controllers.length; i++) {
-      Future.delayed(Duration(milliseconds: 120 + i * 100), () {
+    _staggerTimers = List.generate(_controllers.length, (i) {
+      return Timer(Duration(milliseconds: 120 + i * 100), () {
         if (mounted) _controllers[i].forward();
       });
-    }
+    });
   }
 
   @override
   void dispose() {
+    for (final t in _staggerTimers) {
+      t.cancel();
+    }
     for (final c in _controllers) {
       c.dispose();
     }
