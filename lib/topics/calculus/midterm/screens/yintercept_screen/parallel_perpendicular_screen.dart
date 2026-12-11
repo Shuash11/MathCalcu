@@ -672,12 +672,13 @@ class _StepBlocks extends StatelessWidget {
   const _StepBlocks({required this.steps});
 
   static Map<PPBlockType, Color> _borderColors(BuildContext context) {
-    final accent = context.watch<ThemeProvider>().accentColor;
+    final theme = context.watch<ThemeProvider>();
     return {
-      PPBlockType.formula: accent,
-      PPBlockType.substitution: const Color(0xFF64748B),
-      PPBlockType.working: accent,
-      PPBlockType.result: accent,
+      PPBlockType.formula: theme.accentColor,
+      // Substitution blocks are de-emphasised: muted token, mode-aware.
+      PPBlockType.substitution: theme.textSecondary,
+      PPBlockType.working: theme.accentColor,
+      PPBlockType.result: theme.accentColor,
     };
   }
 

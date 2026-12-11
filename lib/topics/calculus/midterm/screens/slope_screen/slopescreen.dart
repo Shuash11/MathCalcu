@@ -387,13 +387,17 @@ class _SlopeScreenState extends State<SlopeScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: _showCompareSection
-            ? const Color(0xFF4ECDC4).withValues(alpha: 0.1)
+            ? context.watch<ThemeProvider>().accentColor.withValues(alpha: 0.1)
             : context.watch<ThemeProvider>().card,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: _showCompareSection
-              ? const Color(0xFF4ECDC4).withValues(alpha: 0.3)
-              : const Color(0xFF101018).withValues(alpha: 0.15),
+              ? context.watch<ThemeProvider>().accentColor.withValues(
+                  alpha: 0.3,
+                )
+              : context.watch<ThemeProvider>().textPrimary.withValues(
+                  alpha: 0.15,
+                ),
         ),
       ),
       child: Row(
@@ -403,21 +407,23 @@ class _SlopeScreenState extends State<SlopeScreen> {
             height: 20,
             decoration: BoxDecoration(
               color: _showCompareSection
-                  ? const Color(0xFF4ECDC4)
+                  ? context.watch<ThemeProvider>().accentColor
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(5),
               border: Border.all(
                 color: _showCompareSection
-                    ? const Color(0xFF4ECDC4)
-                    : const Color(0xFF101018).withValues(alpha: 0.3),
+                    ? context.watch<ThemeProvider>().accentColor
+                    : context.watch<ThemeProvider>().textPrimary.withValues(
+                        alpha: 0.3,
+                      ),
                 width: 2,
               ),
             ),
             child: _showCompareSection
-                ? const Icon(
+                ? Icon(
                     Icons.check_rounded,
                     size: 14,
-                    color: Color(0xFF1A1A2E),
+                    color: context.watch<ThemeProvider>().surface,
                   )
                 : null,
           ),
@@ -429,7 +435,7 @@ class _SlopeScreenState extends State<SlopeScreen> {
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: _showCompareSection
-                    ? const Color(0xFF4ECDC4)
+                    ? context.watch<ThemeProvider>().accentColor
                     : context.watch<ThemeProvider>().textPrimary,
               ),
             ),
@@ -439,8 +445,10 @@ class _SlopeScreenState extends State<SlopeScreen> {
                 ? Icons.expand_less_rounded
                 : Icons.expand_more_rounded,
             color: _showCompareSection
-                ? const Color(0xFF4ECDC4)
-                : const Color(0xFF101018).withValues(alpha: 0.5),
+                ? context.watch<ThemeProvider>().accentColor
+                : context.watch<ThemeProvider>().textPrimary.withValues(
+                    alpha: 0.5,
+                  ),
           ),
         ],
       ),

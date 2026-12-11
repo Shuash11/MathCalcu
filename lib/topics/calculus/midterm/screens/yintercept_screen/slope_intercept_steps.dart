@@ -2,6 +2,8 @@ import 'package:calculus_system/topics/calculus/finals/finals_theme.dart';
 import 'package:calculus_system/topics/calculus/midterm/solvers/yintercept_solver/yi_steps.dart';
 import 'package:calculus_system/shared/widgets/solution_step_card.dart';
 import 'package:calculus_system/theme/app_design.dart';
+import 'package:calculus_system/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:calculus_system/shared/widgets/responsive_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
@@ -219,9 +221,10 @@ class _SubStepLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(context).brightness == Brightness.dark
-        ? Colors.white.withValues(alpha: 0.85)
-        : Colors.black87;
+    // B014: single mode-aware token (was white85/black87 literals).
+    final textColor = context.watch<ThemeProvider>().textPrimary.withValues(
+      alpha: 0.85,
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(

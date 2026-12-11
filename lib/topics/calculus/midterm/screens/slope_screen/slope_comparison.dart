@@ -3,7 +3,9 @@ import 'package:calculus_system/topics/calculus/midterm/graph/slope_graph/slopeg
 import 'package:calculus_system/topics/calculus/midterm/solvers/slope_solver/slope_solver.dart';
 import 'package:calculus_system/shared/widgets/solution_steps_modal.dart';
 import 'package:calculus_system/theme/app_design.dart';
+import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'slope_steps.dart';
 
@@ -14,11 +16,15 @@ Future<void> showSlopeComparisonModal({
   required SlopeSolverResult result1,
   required SlopeSolverResult result2,
 }) {
+  // B014: category hues stay for border/bg tint (they carry meaning), but
+  // the label text uses the mode-safe primary token — orange/mint text
+  // failed contrast on light tints.
   final color = comparisonResult.isParallel
       ? const Color(0xFF4ECDC4)
       : comparisonResult.isPerpendicular
       ? const Color(0xFFFFB347)
       : const Color(0xFF95E1D3);
+  final labelColor = context.read<ThemeProvider>().textPrimary;
 
   final relationshipLabel = comparisonResult.isParallel
       ? 'PARALLEL'
@@ -41,12 +47,12 @@ Future<void> showSlopeComparisonModal({
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color.withValues(alpha: 0.3)),
+            border: Border.all(color: color.withValues(alpha: 0.55)),
           ),
           child: Text(
             relationshipLabel,
             style: TextStyle(
-              color: color,
+              color: labelColor,
               fontWeight: FontWeight.w700,
               fontSize: 18,
               letterSpacing: 2,

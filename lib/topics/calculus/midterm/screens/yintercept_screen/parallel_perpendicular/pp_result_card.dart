@@ -23,16 +23,17 @@ class PPResultCard extends StatelessWidget {
   });
 
   Color _verdictColor(BuildContext context) {
-    final accent = context.watch<ThemeProvider>().accentColor;
+    final theme = context.watch<ThemeProvider>();
     switch (result.relationship) {
       case PPRelationship.parallel:
-        return accent;
+        return theme.accentColor;
       case PPRelationship.perpendicular:
-        return accent;
+        return theme.accentColor;
       case PPRelationship.sameLine:
-        return accent;
+        return theme.accentColor;
       case PPRelationship.neither:
-        return const Color(0xFF64748B);
+        // De-emphasised verdict: muted token (was mode-blind slate).
+        return theme.textSecondary;
     }
   }
 
