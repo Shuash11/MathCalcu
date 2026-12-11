@@ -280,6 +280,12 @@ jobs:
         run: |
           if ((git rev-parse HEAD) -ne $env:APPROVED_SHA) { throw 'Checkout did not match approved SHA.' }
 
+      # windows-latest runner images no longer put unzip on the Git Bash
+      # PATH; flutter-action's setup.sh needs it (exit 127, iter24).
+      - name: Install unzip for Flutter action
+        shell: powershell
+        run: choco install unzip --no-progress --confirm
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
