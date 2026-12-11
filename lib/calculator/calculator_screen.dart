@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import 'calculator_engine.dart';
+import 'calculator_state.dart';
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
@@ -15,44 +15,12 @@ class CalculatorScreen extends StatefulWidget {
 }
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
-  String _expression = '';
-  String _result = '';
-  String _history = '';
-  bool _showResult = false;
+  /// Key-press logic (Ans chaining, error recovery) lives in the pure
+  /// [CalculatorState]; this widget only renders it and forwards taps.
+  final CalculatorState _state = CalculatorState();
 
   void _onButtonTap(String value) {
-    setState(() {
-      if (value == 'C') {
-        _expression = '';
-        _result = '';
-        _showResult = false;
-      } else if (value == '⌫') {
-        if (_expression.isNotEmpty) {
-          _expression = _expression.substring(0, _expression.length - 1);
-        }
-      } else if (value == '=') {
-        try {
-          final eval = CalculatorEngine.evaluate(_expression);
-          _history = _expression;
-          _result = CalculatorEngine.formatResult(eval);
-          _showResult = true;
-        } catch (e) {
-          _result = 'Error';
-          _showResult = true;
-        }
-      } else if (value == 'Ans') {
-        if (_result.isNotEmpty && _result != 'Error') {
-          _expression += _result;
-          _showResult = false;
-        }
-      } else {
-        if (_showResult) {
-          _expression = '';
-          _showResult = false;
-        }
-        _expression += value;
-      }
-    });
+    setState(() => _state.press(value));
   }
 
   @override
@@ -142,9 +110,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            if (_history.isNotEmpty) ...[
+                            if (_state.history.isNotEmpty) ...[
                               ResponsiveText(
-                                _history,
+                                _state.history,
                                 style: TextStyle(
                                   fontSize: (displayHeight * 0.1).clamp(
                                     8.0,
@@ -158,7 +126,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                               ),
                             ],
                             ResponsiveText(
-                              _expression.isEmpty ? '0' : _expression,
+                              _state.expression.isEmpty
+                                  ? '0'
+                                  : _state.expression,
                               style: TextStyle(
                                 fontSize: (displayHeight * 0.22).clamp(
                                   14.0,
@@ -168,19 +138,19 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                                 color: theme.textPrimary,
                               ),
                             ),
-                            if (_showResult) ...[
+                            if (_state.showResult) ...[
                               SizedBox(
                                 height: (displayHeight * 0.03).clamp(1.0, 4.0),
                               ),
                               ResponsiveText(
-                                '= $_result',
+                                '= ${_state.result}',
                                 style: TextStyle(
                                   fontSize: (displayHeight * 0.15).clamp(
                                     10.0,
                                     16.0,
                                   ),
                                   fontWeight: FontWeight.w400,
-                                  color: _result == 'Error'
+                                  color: _state.result == 'Error'
                                       ? theme.errorColor
                                       : theme.accentColor,
                                 ),

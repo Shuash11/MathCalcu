@@ -186,6 +186,21 @@ class CalculatorEngine {
     return (value, pos);
   }
 
+  /// Plain decimal form of [value] for reuse as Ans / chaining input:
+  /// never a fraction or mixed number (`2 1/2`), which the parser cannot
+  /// re-evaluate. Display keeps using [formatResult]; input uses this.
+  static String formatPlain(double value) {
+    if (value.isNaN) return 'NaN';
+    if (value.isInfinite) return value > 0 ? '∞' : '-∞';
+    if (value == value.roundToDouble() && value.abs() < 1e15) {
+      return value.toInt().toString();
+    }
+    String result = value.toStringAsFixed(10);
+    result = result.replaceAll(RegExp(r'0+$'), '');
+    result = result.replaceAll(RegExp(r'\.$'), '');
+    return result;
+  }
+
   static String formatResult(double value) {
     // Check for special values
     if (value.isNaN) return 'NaN';
