@@ -1,4 +1,4 @@
-import 'package:calculus_system/shared/widgets/accent_glow.dart';
+import 'package:calculus_system/shared/widgets/solve_button.dart';
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -98,28 +98,16 @@ class _MathInputFieldState extends State<MathInputField> {
                   },
                 ),
               ),
-              GestureDetector(
-                onTap: () {
-                  widget.onSolve();
-                  // Keep focus after tapping the button
-                  _focusNode.requestFocus();
-                },
-                child: Container(
-                  margin: const EdgeInsets.all(6),
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: theme.accentColor,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [AccentGlow.halo(context)],
-                  ),
-                  child: Icon(
-                    Icons.arrow_forward_rounded,
-                    color: theme.isDark
-                        ? const Color(0xFF1A1A2E)
-                        : Colors.white,
-                    size: 20,
-                  ),
+              // Shared compact submit (B010); padding preserves the
+              // previous inset geometry inside the field row.
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: SolveIconButton(
+                  onPressed: () {
+                    widget.onSolve();
+                    // Keep focus after tapping the button
+                    _focusNode.requestFocus();
+                  },
                 ),
               ),
             ],

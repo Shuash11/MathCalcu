@@ -49,6 +49,20 @@ void main() {
       expect(taps, 0);
     });
 
+    testWidgets('SolveIconButton is 48x48 and fires onPressed', (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(_host(SolveIconButton(onPressed: () => taps++)));
+
+      final size = tester.getSize(find.byType(SolveIconButton));
+      expect(size.width, 48);
+      expect(size.height, 48);
+      expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
+      await tester.pump();
+      expect(taps, 1);
+    });
+
     testWidgets('disabled (null onPressed) does not fire', (tester) async {
       await tester.pumpWidget(_host(const SolveButton(onPressed: null)));
 

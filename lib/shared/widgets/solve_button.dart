@@ -3,6 +3,44 @@ import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+/// Compact arrow submit used inside input fields (48x48 accent square).
+/// Sibling of [SolveButton] for field-level submits; adopters that need
+/// the old inset look wrap it in Padding(all: 6).
+class SolveIconButton extends StatelessWidget {
+  final VoidCallback onPressed;
+
+  const SolveIconButton({super.key, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>();
+    return Semantics(
+      label: 'Submit',
+      button: true,
+      onTap: onPressed,
+      excludeSemantics: true,
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        onTap: onPressed,
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: theme.accentColor,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [AccentGlow.halo(context)],
+          ),
+          child: Icon(
+            Icons.arrow_forward_rounded,
+            color: theme.surface,
+            size: 20,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The one primary solve CTA for midterm + finals screens.
 ///
 /// Uniform spec (previously 4+ variants): height 52, radius 14,
