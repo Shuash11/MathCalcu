@@ -245,9 +245,8 @@ class _LCDLimitScreenState extends State<LCDLimitScreen>
                 ),
               ),
             ),
-            MathKeyboard(
+            MathKeyboardButton(
               controller: _activeController ?? _expressionController,
-              accentColor: FinalsTheme.dangerFor(context),
               hideSignal: _hideKeyboardSignal,
             ),
             SizedBox(height: MediaQuery.of(context).padding.bottom),

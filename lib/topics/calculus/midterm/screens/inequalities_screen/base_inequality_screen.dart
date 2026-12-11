@@ -229,9 +229,8 @@ class _BaseInequalityScreenState extends State<BaseInequalityScreen> {
           hint: widget.hint,
           onSolve: _solve,
         ),
-        MathKeyboard(
+        MathKeyboardButton(
           controller: _inputCtrl,
-          accentColor: theme.accentColor,
           hideSignal: _hideKeyboardSignal,
         ),
         if (_result != null && !_result!.hasError && _detectedType != null) ...[

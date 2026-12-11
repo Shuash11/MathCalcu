@@ -190,9 +190,8 @@ class _SlopeSolverScreenState extends State<SlopeSolverScreen> {
               ),
             ),
           ),
-          MathKeyboard(
+          MathKeyboardButton(
             controller: _activeController ?? _eqController,
-            accentColor: FinalsTheme.primaryFor(context),
             hideSignal: _hideKeyboardSignal,
           ),
           SizedBox(height: MediaQuery.of(context).padding.bottom),

@@ -65,121 +65,107 @@ Future<void> pumpUntilFound(
 }
 
 void main() {
-  group('MathKeyboard toggle label', () {
-    testWidgets('shows "Show math keyboard" when hidden', (
+  group('MathKeyboard bottom banner (B004)', () {
+    Future<void> openBanner(WidgetTester tester) async {
+      await tester.tap(find.text('Show keyboard'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('strip shows "Show keyboard" with button semantics', (
       WidgetTester tester,
     ) async {
       final ctrl = TextEditingController();
       await tester.pumpWidget(
-        buildTestApp(
-          MathKeyboard(
-            controller: ctrl,
-            accentColor: Colors.blue,
-            hideSignal: ValueNotifier(0),
-          ),
-        ),
+        buildTestApp(MathKeyboardButton(controller: ctrl)),
       );
 
-      // Initially visible, tap to hide
-      await tester.tap(find.text('Hide math keyboard'));
-      await tester.pump();
-
-      expect(find.text('Show math keyboard'), findsOneWidget);
-      expect(find.text('Hide math keyboard'), findsNothing);
-      ctrl.dispose();
-    });
-
-    testWidgets('shows "Hide math keyboard" when visible initially', (
-      WidgetTester tester,
-    ) async {
-      final ctrl = TextEditingController();
-      await tester.pumpWidget(
-        buildTestApp(
-          MathKeyboard(
-            controller: ctrl,
-            accentColor: Colors.blue,
-            hideSignal: ValueNotifier(0),
-          ),
-        ),
-      );
-
-      expect(find.text('Hide math keyboard'), findsOneWidget);
-      ctrl.dispose();
-    });
-
-    testWidgets('keyboard toggle has Semantics with button flag', (
-      WidgetTester tester,
-    ) async {
-      final ctrl = TextEditingController();
-      await tester.pumpWidget(
-        buildTestApp(
-          MathKeyboard(
-            controller: ctrl,
-            accentColor: Colors.blue,
-            hideSignal: ValueNotifier(0),
-          ),
-        ),
-      );
-
-      // Find semantics for toggle
-      final semantics = tester.getSemantics(find.text('Hide math keyboard'));
+      expect(find.text('Show keyboard'), findsOneWidget);
+      final semantics = tester.getSemantics(find.text('Show keyboard'));
       expect(semantics.flagsCollection.isButton, isTrue);
-
-      // Tap to hide
-      await tester.tap(find.text('Hide math keyboard'));
-      await tester.pump();
-
-      final hiddenSemantics = tester.getSemantics(
-        find.text('Show math keyboard'),
-      );
-      expect(hiddenSemantics.flagsCollection.isButton, isTrue);
+      final strip = tester.getSize(find.bySemanticsLabel('Show keyboard'));
+      expect(strip.height, greaterThanOrEqualTo(44));
       ctrl.dispose();
     });
 
-    testWidgets('backspace key has Semantics', (WidgetTester tester) async {
+    testWidgets('tapping the strip slides up the banner; keys insert text', (
+      WidgetTester tester,
+    ) async {
       final ctrl = TextEditingController();
       await tester.pumpWidget(
-        buildTestApp(
-          MathKeyboard(
-            controller: ctrl,
-            accentColor: Colors.blue,
-            hideSignal: ValueNotifier(0),
-          ),
-        ),
+        buildTestApp(MathKeyboardButton(controller: ctrl)),
       );
 
-      // Backspace icon button
-      expect(find.byIcon(Icons.backspace_outlined), findsOneWidget);
+      await openBanner(tester);
+      expect(find.text('Math keyboard'), findsOneWidget);
+      expect(find.bySemanticsLabel('Insert 7'), findsOneWidget);
 
-      // Check semantics
+      await tester.tap(find.bySemanticsLabel('Insert 7'));
+      await tester.pump();
+      expect(ctrl.text, '7');
+
+      // sqrt key inserts an evaluable sqrt( (was the stray letter `v`).
+      await tester.tap(find.bySemanticsLabel('Insert √'));
+      await tester.pump();
+      expect(ctrl.text, '7sqrt(');
+
+      // 44px minimum target on banner keys.
+      final keySize = tester.getSize(find.bySemanticsLabel('Insert 7'));
+      expect(keySize.height, greaterThanOrEqualTo(44));
+      ctrl.dispose();
+    });
+
+    testWidgets('backspace key removes text and has button semantics', (
+      WidgetTester tester,
+    ) async {
+      final ctrl = TextEditingController(text: '42');
+      await tester.pumpWidget(
+        buildTestApp(MathKeyboardButton(controller: ctrl)),
+      );
+
+      await openBanner(tester);
+      expect(find.byIcon(Icons.backspace_outlined), findsOneWidget);
       final semantics = tester.getSemantics(
         find.byIcon(Icons.backspace_outlined),
       );
       expect(semantics.flagsCollection.isButton, isTrue);
+
+      await tester.tap(find.byIcon(Icons.backspace_outlined));
+      await tester.pump();
+      expect(ctrl.text, '4');
       ctrl.dispose();
     });
 
-    testWidgets('toggle and keys meet the 44px minimum target', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('close button dismisses the banner', (tester) async {
       final ctrl = TextEditingController();
       await tester.pumpWidget(
-        buildTestApp(
-          MathKeyboard(
-            controller: ctrl,
-            accentColor: Colors.blue,
-            hideSignal: ValueNotifier(0),
-          ),
-        ),
+        buildTestApp(MathKeyboardButton(controller: ctrl)),
       );
 
-      final toggleSize = tester.getSize(
-        find.bySemanticsLabel('Hide math keyboard'),
-      );
-      final keySize = tester.getSize(find.bySemanticsLabel('Insert 7'));
-      expect(toggleSize.height, greaterThanOrEqualTo(44));
-      expect(keySize.height, greaterThanOrEqualTo(44));
+      await openBanner(tester);
+      expect(find.text('Math keyboard'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Close keyboard'));
+      await tester.pumpAndSettle();
+      expect(find.text('Math keyboard'), findsNothing);
+      expect(find.text('Show keyboard'), findsOneWidget);
       ctrl.dispose();
+    });
+
+    testWidgets('hideSignal (solve) dismisses the banner', (tester) async {
+      final ctrl = TextEditingController();
+      final signal = ValueNotifier<int>(0);
+      await tester.pumpWidget(
+        buildTestApp(MathKeyboardButton(controller: ctrl, hideSignal: signal)),
+      );
+
+      await openBanner(tester);
+      expect(find.text('Math keyboard'), findsOneWidget);
+
+      signal.value++;
+      await tester.pumpAndSettle();
+      expect(find.text('Math keyboard'), findsNothing);
+      ctrl.dispose();
+      signal.dispose();
     });
   });
 

@@ -260,9 +260,8 @@ class _FactoringLimitScreenContentState
                 ),
               ),
             ),
-            MathKeyboard(
+            MathKeyboardButton(
               controller: _activeController ?? _expressionController,
-              accentColor: FinalsTheme.primaryFor(context),
               hideSignal: _hideKeyboardSignal,
             ),
             SizedBox(height: MediaQuery.of(context).padding.bottom),

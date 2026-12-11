@@ -289,9 +289,8 @@ class _LhopitalLimitScreenContentState
                 ),
               ),
             ),
-            MathKeyboard(
+            MathKeyboardButton(
               controller: _activeController ?? _expressionController,
-              accentColor: FinalsTheme.secondaryFor(context),
               hideSignal: _hideKeyboardSignal,
             ),
             SizedBox(height: MediaQuery.of(context).padding.bottom),

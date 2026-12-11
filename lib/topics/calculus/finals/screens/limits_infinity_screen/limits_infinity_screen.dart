@@ -367,9 +367,8 @@ class _LimitsInfinityScreenState extends State<LimitsInfinityScreen> {
                 ],
               ),
             ),
-            MathKeyboard(
+            MathKeyboardButton(
               controller: _activeController ?? _exprController,
-              accentColor: FinalsTheme.primaryFor(context),
               hideSignal: _hideKeyboardSignal,
             ),
             SizedBox(height: MediaQuery.of(context).padding.bottom),

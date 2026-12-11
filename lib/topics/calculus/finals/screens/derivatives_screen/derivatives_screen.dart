@@ -293,9 +293,8 @@ class _DerivativeScreenState extends State<DerivativeScreen> {
               ],
             ),
           ),
-          MathKeyboard(
+          MathKeyboardButton(
             controller: _activeController ?? _exprController,
-            accentColor: FinalsTheme.primaryFor(context),
             hideSignal: _hideKeyboardSignal,
           ),
           SizedBox(height: MediaQuery.of(context).padding.bottom),
