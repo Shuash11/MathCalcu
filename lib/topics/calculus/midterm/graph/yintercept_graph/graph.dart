@@ -13,13 +13,16 @@ class YInterceptGraph extends StatelessWidget {
   final Color accentColor;
   final Color backgroundColor;
 
+  // B009: accent/background are required so every caller feeds ThemeProvider
+  // tokens (accentColor/surface) — the old slate/light defaults drifted
+  // from the app theme in dark mode.
   const YInterceptGraph({
     super.key,
     this.mText = '',
     this.bText = '',
     this.height,
-    this.accentColor = const Color(0xFF475569),
-    this.backgroundColor = const Color(0xFFF4F4F1),
+    required this.accentColor,
+    required this.backgroundColor,
   });
 
   @override

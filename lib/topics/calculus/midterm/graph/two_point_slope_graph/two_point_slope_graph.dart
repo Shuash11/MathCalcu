@@ -204,6 +204,11 @@ class _LineGraph extends StatelessWidget {
     final bgColor = context.watch<ThemeProvider>().surface;
     final stepBlue = context.watch<ThemeProvider>().accentColor;
     final stepGreen = context.watch<ThemeProvider>().accentColor;
+    // B009: grid lines use a token alpha (was fixed #1A1A2E in both modes,
+    // near-invisible on the dark surface).
+    final gridColor = context.watch<ThemeProvider>().textPrimary.withValues(
+      alpha: 0.12,
+    );
 
     return LineChart(
       LineChartData(
@@ -215,9 +220,9 @@ class _LineGraph extends StatelessWidget {
           drawVerticalLine: true,
           drawHorizontalLine: true,
           getDrawingHorizontalLine: (_) =>
-              const FlLine(color: Color(0xFF1A1A2E), strokeWidth: 1),
+              FlLine(color: gridColor, strokeWidth: 1),
           getDrawingVerticalLine: (_) =>
-              const FlLine(color: Color(0xFF1A1A2E), strokeWidth: 1),
+              FlLine(color: gridColor, strokeWidth: 1),
         ),
 
         // Borders (axes)
@@ -359,6 +364,11 @@ class _VerticalLineGraph extends StatelessWidget {
     final bgColor = context.watch<ThemeProvider>().surface;
     final stepBlue = context.watch<ThemeProvider>().accentColor;
     final stepGreen = context.watch<ThemeProvider>().accentColor;
+    // B009: grid lines use a token alpha (was fixed #1A1A2E in both modes,
+    // near-invisible on the dark surface).
+    final gridColor = context.watch<ThemeProvider>().textPrimary.withValues(
+      alpha: 0.12,
+    );
 
     return LineChart(
       LineChartData(
@@ -366,9 +376,9 @@ class _VerticalLineGraph extends StatelessWidget {
         gridData: FlGridData(
           show: true,
           getDrawingHorizontalLine: (_) =>
-              const FlLine(color: Color(0xFF1A1A2E), strokeWidth: 1),
+              FlLine(color: gridColor, strokeWidth: 1),
           getDrawingVerticalLine: (_) =>
-              const FlLine(color: Color(0xFF1A1A2E), strokeWidth: 1),
+              FlLine(color: gridColor, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(

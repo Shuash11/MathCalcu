@@ -110,7 +110,7 @@ class _GraphSheet extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: context.watch<ThemeProvider>().isLight
-                          ? const Color(0xFFF4F4F1)
+                          ? context.watch<ThemeProvider>().surface
                           : Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: accent.withValues(alpha: 0.2)),
