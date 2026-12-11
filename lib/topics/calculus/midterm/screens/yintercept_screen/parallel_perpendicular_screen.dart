@@ -773,7 +773,7 @@ class _StepBlocks extends StatelessWidget {
             ),
             const SizedBox(height: 4),
           ],
-          _renderMath(latex, fallback, accent: borderColor),
+          _renderMath(context, latex, fallback, accent: borderColor),
         ],
       ),
     );
@@ -791,12 +791,19 @@ class _StepBlocks extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Center(
-        child: _renderMath(latex, fallback, fontSize: 14, accent: accent),
+        child: _renderMath(
+          context,
+          latex,
+          fallback,
+          fontSize: 14,
+          accent: accent,
+        ),
       ),
     );
   }
 
   Widget _renderMath(
+    BuildContext context,
     String? latex,
     String fallback, {
     double fontSize = 13,
@@ -817,7 +824,8 @@ class _StepBlocks extends StatelessWidget {
         .where((l) => l.isNotEmpty)
         .toList();
 
-    final resolvedAccent = accent ?? Colors.black;
+    // B015: mode-aware fallback (was fixed black — invisible in dark mode).
+    final resolvedAccent = accent ?? context.watch<ThemeProvider>().textPrimary;
     if (lines.length == 1) {
       return _mathLine(lines[0], fontSize, accent: resolvedAccent);
     }

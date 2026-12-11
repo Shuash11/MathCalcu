@@ -16,12 +16,17 @@ class SlopeGraph extends StatelessWidget {
   final bool isCoincident;
   final Color accentColor;
 
+  /// Mode-aware label/grid color (B015: painter previously assumed a dark
+  /// background with fixed whites — invisible on light surface).
+  final Color labelColor;
+
   const SlopeGraph({
     super.key,
     required this.result1,
     this.result2,
     this.isCoincident = false,
     required this.accentColor,
+    required this.labelColor,
   });
 
   @override
@@ -36,6 +41,7 @@ class SlopeGraph extends StatelessWidget {
             result2: result2,
             isCoincident: isCoincident,
             accentColor: accentColor,
+            labelColor: labelColor,
           ),
         );
       },
@@ -196,6 +202,7 @@ class SlopeGraphScreen extends StatelessWidget {
       result2: result2,
       isCoincident: _isCoincident,
       accentColor: accent,
+      labelColor: theme.textPrimary,
     );
 
     return Scaffold(
@@ -270,10 +277,7 @@ class SlopeGraphScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     '(lines overlap)',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 11,
-                    ),
+                    style: TextStyle(color: theme.textSecondary, fontSize: 11),
                   ),
                 ],
               ],
@@ -329,7 +333,9 @@ class _LegendDot extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.75),
+            color: context.watch<ThemeProvider>().textPrimary.withValues(
+              alpha: 0.75,
+            ),
             fontSize: 12,
           ),
         ),
@@ -347,12 +353,14 @@ class _SlopePainter extends CustomPainter {
   final SlopeSolverResult? result2;
   final bool isCoincident;
   final Color accentColor;
+  final Color labelColor;
 
   _SlopePainter({
     required this.result1,
     required this.result2,
     required this.isCoincident,
     required this.accentColor,
+    required this.labelColor,
   });
 
   // ── Auto-scale: pick a scale so all 4 points are visible ──
@@ -436,7 +444,6 @@ class _SlopePainter extends CustomPainter {
           color: color.withValues(alpha: 0.9),
           fontSize: 10 * scaleFactor,
           fontWeight: FontWeight.w600,
-          shadows: const [Shadow(blurRadius: 4, color: Colors.black)],
         ),
       ),
     )..layout(maxWidth: size.width * 0.45);
@@ -461,11 +468,11 @@ class _SlopePainter extends CustomPainter {
 
   void _drawGrid(Canvas canvas, Size size, double scale, double scaleFactor) {
     final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.06)
+      ..color = labelColor.withValues(alpha: 0.10)
       ..strokeWidth = 1;
 
     final axisPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.25)
+      ..color = labelColor.withValues(alpha: 0.35)
       ..strokeWidth = 1.5;
 
     final cx = size.width / 2;
@@ -491,7 +498,7 @@ class _SlopePainter extends CustomPainter {
 
     // Tick labels
     final labelStyle = TextStyle(
-      color: Colors.white.withValues(alpha: 0.35),
+      color: labelColor.withValues(alpha: 0.55),
       fontSize: 9 * scaleFactor,
     );
 
@@ -623,9 +630,8 @@ class _SlopePainter extends CustomPainter {
       tp.text = TextSpan(
         text: labels[i],
         style: TextStyle(
-          color: Colors.white.withValues(alpha: 0.8),
+          color: labelColor.withValues(alpha: 0.9),
           fontSize: 10 * scaleFactor,
-          shadows: const [Shadow(blurRadius: 3, color: Colors.black)],
         ),
       );
       tp.layout();
@@ -681,5 +687,6 @@ class _SlopePainter extends CustomPainter {
   bool shouldRepaint(covariant _SlopePainter old) =>
       old.result1 != result1 ||
       old.result2 != result2 ||
-      old.accentColor != accentColor;
+      old.accentColor != accentColor ||
+      old.labelColor != labelColor;
 }

@@ -151,9 +151,9 @@ class _ModmatPickerScreenState extends State<ModmatPickerScreen>
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.grid_on_rounded,
-                    color: Colors.white,
+                    color: theme.surface,
                     size: 26,
                   ),
                 ),
@@ -211,9 +211,9 @@ class _ModmatPickerScreenState extends State<ModmatPickerScreen>
                   color: accent,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.school_rounded,
-                  color: Colors.white,
+                  color: theme.surface,
                   size: 16,
                 ),
               ),
@@ -251,10 +251,10 @@ class _ModmatPickerScreenState extends State<ModmatPickerScreen>
                   color: accent,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Text(
+                child: Text(
                   '2',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: theme.surface,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,

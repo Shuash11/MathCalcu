@@ -136,9 +136,9 @@ class _ModmatFoundationsScreenState extends State<ModmatFoundationsScreen>
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.auto_awesome_rounded,
-                    color: Colors.white,
+                    color: theme.surface,
                     size: 26,
                   ),
                 ),
@@ -206,9 +206,9 @@ class _ModmatFoundationsScreenState extends State<ModmatFoundationsScreen>
                   color: accent,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.school_rounded,
-                  color: Colors.white,
+                  color: theme.surface,
                   size: 16,
                 ),
               ),
@@ -248,8 +248,8 @@ class _ModmatFoundationsScreenState extends State<ModmatFoundationsScreen>
                 ),
                 child: Text(
                   '${_modules.length}',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: theme.surface,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,

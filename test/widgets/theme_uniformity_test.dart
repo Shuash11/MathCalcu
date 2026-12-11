@@ -4,8 +4,10 @@
 import 'package:calculus_system/theme/theme_provider.dart';
 import 'package:calculus_system/topics/calculus/finals/screens/slope_using_derivatives_screen/slope_solver_screen.dart';
 import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/center/center_screen.dart';
+import 'package:calculus_system/topics/calculus/midterm/graph/slope_graph/slopegraph.dart';
 import 'package:calculus_system/topics/calculus/midterm/screens/circles_screen/radius/radiusui.dart';
 import 'package:calculus_system/topics/calculus/midterm/screens/pointslope_screen/pointslopescreen.dart';
+import 'package:calculus_system/topics/calculus/midterm/solvers/slope_solver/slope_solver.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -63,6 +65,20 @@ void main() {
       await tester.pumpWidget(_wrap(const FindingRadiusScreen(), dark: dark));
       await tester.pump();
       expect(find.byType(FindingRadiusScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    // B015: slope graph painter colors derive from labelColor token —
+    // renders (grid/labels visible by construction) in both modes.
+    testWidgets('slope graph screen renders in $mode mode', (tester) async {
+      useTallViewport(tester);
+      final result = SlopeSolver.solve(0, 1, 2, 5);
+      await tester.pumpWidget(
+        _wrap(SlopeGraphScreen(result1: result), dark: dark),
+      );
+      await tester.pump();
+      expect(find.byType(SlopeGraphScreen), findsOneWidget);
+      expect(find.byType(CustomPaint), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 

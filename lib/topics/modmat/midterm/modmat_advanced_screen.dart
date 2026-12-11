@@ -135,9 +135,9 @@ class _ModmatAdvancedScreenState extends State<ModmatAdvancedScreen>
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.insights_rounded,
-                    color: Colors.white,
+                    color: theme.surface,
                     size: 26,
                   ),
                 ),
@@ -205,9 +205,9 @@ class _ModmatAdvancedScreenState extends State<ModmatAdvancedScreen>
                   color: accent,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.school_rounded,
-                  color: Colors.white,
+                  color: theme.surface,
                   size: 16,
                 ),
               ),
@@ -247,8 +247,8 @@ class _ModmatAdvancedScreenState extends State<ModmatAdvancedScreen>
                 ),
                 child: Text(
                   '${_modules.length}',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: theme.surface,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,

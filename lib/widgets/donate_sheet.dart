@@ -291,7 +291,9 @@ class _DonateSheet extends StatelessWidget {
                                   Icon(
                                     Icons.copy_rounded,
                                     size: 16 * s,
-                                    color: Colors.white,
+                                    // B015: surface contrasts accentColor
+                                    // fill in both modes (was fixed white).
+                                    color: theme.surface,
                                   ),
                                   SizedBox(width: 4 * s),
                                   Text(
@@ -299,7 +301,7 @@ class _DonateSheet extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 13 * s,
                                       fontWeight: FontWeight.w600,
-                                      color: Colors.white,
+                                      color: theme.surface,
                                     ),
                                   ),
                                 ],
